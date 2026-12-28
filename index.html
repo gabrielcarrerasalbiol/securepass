@@ -184,7 +184,48 @@ input[type=range]:focus-visible { outline:2px var(--sp-primary); outline-offset:
 @media (max-width:560px) { body { padding:16px 12px 32px; } .card { padding:1.2rem 1rem; border-radius:20px; } .shell { padding:0 .4rem; } .lang-bar { padding:0 .3rem; } .output { padding:.7rem .9rem 2.4rem; font-size:.9rem; min-height:0; } .output .copy { top:auto; bottom:.5rem; right:auto; left:1rem; transform:none; } .btn { padding:.7rem .8rem; } }
 
 /* No extra JS initTabs block needed — keep existing init structure */
-</style>
+.tabs { margin-top: 1rem; text-align: left; }
+.tabs-header { display: flex; align-items: flex-start; gap: .5rem; margin-bottom: .6rem; }
+.tabs-toggle {
+  flex-shrink: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--sp-surface);
+  color: var(--sp-text);
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius-sm);
+  padding: .5rem 1rem .5rem .75rem;
+  font-size: .86rem;
+  font-family: var(--sp-font);
+  cursor: pointer;
+  transition: border-color .15s,background .15s;
+}
+.tabs-toggle:hover { border-color: var(--sp-primary-dim); background: rgba(0,214,176,.06); }
+.tabs-toggle:focus-visible { outline: 2px solid var(--sp-primary); outline-offset: 2px; }
+.tabs-list { display: flex; flex-wrap: wrap; gap: .4rem; flex: 1; min-width: 0; }
+.tabs-btn {
+  flex: 1;
+  min-width: 0;
+  padding: .4rem .6rem;
+  font-size: .78rem;
+  font-family: var(--sp-mono);
+  color: var(--sp-muted);
+  background: var(--sp-bg);
+  border: 1px solid var(--sp-border);
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color .15s,color .15s,background .15s;
+}
+.tabs-btn:hover { border-color: #33334f; color: var(--sp-text); }
+.tabs-btn[aria-selected="true"] { color: var(--sp-primary); border-color: var(--sp-primary); background: rgba(0,214,176,.06); }
+.tabs-btn:focus-visible { outline: 2px solid var(--sp-primary); outline-offset: 2px; }
+.tabs-panel { display: none; }
+.tabs-panel[data-active="true"] { display: block; }
+.tabs-panel .list { margin-top: .2rem; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce) { .tabs-list { animation:none; } }
 
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9331698202781198" crossorigin="anonymous"></script>
   <!-- Google Tag Manager -->
