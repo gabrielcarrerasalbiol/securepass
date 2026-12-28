@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Secure Password Generator — Client-Side Only | securepass.click</title>
   <meta name="description" content="Generate strong random passwords in your browser. No server, no tracking, no data sent. Uses the Web Crypto API (crypto.getRandomValues) — cryptographically secure randomness, 100% client-side.">
-  <meta name="keywords" content="password generator, secure password generator, strong password, client-side password generator">
   <link rel="canonical" href="https://securepass.click/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Secure Password Generator — Client-Side Only">
-  <meta property="og:description" content="Strong passwords generated locally with the Web Crypto API. Nothing leaves your browser.">
+  <meta property="og:title" content="Professional client-side password generation">
+  <meta property="og:description" content="Generate strong random passwords in your browser. No server, no tracking, no data sent. Uses the Web Crypto API (crypto.getRandomValues) — cryptographically secure randomness, 100% client-side.">
   <meta property="og:url" content="https://securepass.click/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Secure Password Generator — Client-Side Only">
-  <meta name="twitter:description" content="Strong passwords generated locally with the Web Crypto API. Nothing leaves your browser.">
+  <meta name="twitter:title" content="Professional client-side password generation">
+  <meta name="twitter:description" content="Generate strong random passwords in your browser. No server, no tracking, no data sent. Uses the Web Crypto API (crypto.getRandomValues) — cryptographically secure randomness, 100% client-side.">
   <meta name="theme-color" content="#0a0a0f">
   <meta name="google-adsense-account" content="ca-pub-9331698202781198">
   <meta name="google-site-verification" content="QGHSlxKnnTHLRQrOec4WPF9X-6r3-fyfbY8SxLsep6A" />
+
 <style>
 /* ============ VARIABLES ============ */
 :root{
@@ -35,6 +35,31 @@ body{
     var(--bg);
   color:var(--fg);min-height:100vh;line-height:1.6;
   -webkit-font-smoothing:antialiased;padding:32px 16px 56px;
+}
+
+/* ============ SELECTOR DE IDIOMA ============ */
+.lang-bar{
+  display:flex;justify-content:flex-end;align-items:center;gap:.6rem;
+  max-width:1180px;margin:0 auto 1rem;padding:0 1.5rem;
+}
+.lang-bar label{color:var(--muted);font-size:.8rem}
+.lang-select{
+  position:relative;display:inline-flex;align-items:center;
+}
+.lang-select select{
+  appearance:none;-webkit-appearance:none;
+  background:var(--card-2);color:var(--fg);
+  border:1px solid var(--border);border-radius:9px;
+  padding:.5rem 2.1rem .5rem .75rem;font-size:.86rem;font-family:inherit;
+  cursor:pointer;transition:border-color .15s,background .15s;
+}
+.lang-select select:hover{border-color:var(--accent-dim)}
+.lang-select select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lang-select::after{
+  content:"";position:absolute;right:.75rem;top:50%;
+  width:7px;height:7px;margin-top:-5px;
+  border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);
+  transform:rotate(45deg);pointer-events:none;
 }
 
 /* ============ HEADER GRAPHITEK ============ */
@@ -205,11 +230,13 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
   body{padding:24px 12px 44px}
   .card{padding:1.5rem 1.1rem;border-radius:12px}
   .shell{padding:0 .5rem}
+  .lang-bar{padding:0 .5rem}
   .output{padding:1rem 1.1rem 3.4rem;font-size:1rem;min-height:0}
   .output .copy{top:auto;bottom:.75rem;right:auto;left:1.1rem;transform:none}
   .btn{padding:.85rem 1rem}
 }
 </style>
+
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9331698202781198" crossorigin="anonymous"></script>
   <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W3M7RJCJ"></script>
@@ -225,6 +252,14 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W3M7RJCJ"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+
+  <!-- ============ SELECTOR DE IDIOMA ============ -->
+  <div class="lang-bar">
+    <label for="langSelect" data-i18n="langLabel">Language</label>
+    <span class="lang-select">
+      <select id="langSelect" aria-label="Language"></select>
+    </span>
+  </div>
 
   <!-- ============ HEADER GRAPHITEK BANNER ============ -->
   <header class="gt-banner">
@@ -243,10 +278,9 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
         <text x="108" y="56" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="66" font-weight="500" letter-spacing="1.8">GRAPHITEK</text>
         <text x="108" y="97" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="33" font-weight="300" letter-spacing="1.2">Development &amp; Artworks</text>
       </svg>
-      <p class="gt-tag">Professional client-side password generation</p>
+      <p class="gt-tag" data-i18n="tagline">Professional client-side password generation</p>
     </div>
   </header>
-
 
   <!-- ============ SHELL: ads laterales + utilidad al centro ============ -->
   <div class="shell">
@@ -262,24 +296,24 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
 
     <main class="util">
       <div class="card">
-        <h1>Secure Password Generator</h1>
-        <p class="sub">Strong random passwords, generated locally in your browser. Nothing leaves your device.</p>
+        <h1 data-i18n="h1">Secure Password Generator</h1>
+        <p class="sub" data-i18n="sub">Strong random passwords, generated locally in your browser. Nothing leaves your device.</p>
 
-        <button class="btn" id="genBtn" type="button">Generate Password</button>
+        <button class="btn" id="genBtn" type="button" data-i18n="generate">Generate Password</button>
 
         <div class="output" id="passOutput" aria-live="polite">
-          <button class="copy" id="copyBtn" type="button">Copy</button>
-          <span id="passText">Click &quot;Generate Password&quot;</span>
+          <button class="copy" id="copyBtn" type="button" data-i18n="copy">Copy</button>
+          <span id="passText" data-i18n="placeholder">Click &quot;Generate Password&quot;</span>
         </div>
 
         <div class="meter">
-          <span class="chip" id="strengthInfo">Strength: &mdash;</span>
-          <span class="entropy" id="entropyInfo">Entropy: &mdash; bits</span>
+          <span class="chip" id="strengthInfo" data-i18n="strength">Strength: &mdash;</span>
+          <span class="entropy" id="entropyInfo" data-i18n="entropy">Entropy: &mdash; bits</span>
         </div>
 
         <div class="controls">
           <div class="range">
-            <label for="length">Length</label>
+            <label for="length" data-i18n="length">Length</label>
             <b id="lengthValue">20</b>
             <input type="range" id="length" min="8" max="64" value="20">
           </div>
@@ -301,13 +335,13 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
                data-full-width-responsive="true"></ins>
         </div>
 
-        <h2>Why it's secure</h2>
-        <ul class="list">
-          <li><strong>Cryptographically secure randomness.</strong> Uses <code>window.crypto.getRandomValues()</code> (the Web Crypto API) &mdash; not <code>Math.random()</code>.</li>
-          <li><strong>100% client-side.</strong> The generator runs entirely in your browser. No password, keystroke or usage data is ever sent to a server.</li>
-          <li><strong>No account, no cookies, no logs.</strong> There is nothing to sign up for and nothing stored.</li>
-          <li><strong>Works offline.</strong> Once the page has loaded you can generate passwords with your network disconnected.</li>
-          <li><strong>Open source.</strong> The full code is public on GitHub &mdash; you can read exactly what it does.</li>
+        <h2 data-i18n="secureTitle">Why it's secure</h2>
+        <ul class="list" id="listSecure">
+          <li><strong data-i18n="s1 t"></strong> Uses <code>window.crypto.getRandomValues()</code> (the Web Crypto API) — not <code>Math.random()</code>.</li>
+          <li><strong data-i18n="s2 t"></strong> The generator runs entirely in your browser. No password, keystroke or usage data is ever sent to a server.</li>
+          <li><strong data-i18n="s3 t"></strong> There is nothing to sign up for and nothing stored.</li>
+          <li><strong data-i18n="s4 t"></strong> Once the page has loaded you can generate passwords with your network disconnected.</li>
+          <li><strong data-i18n="s5 t"></strong> The full code is public on GitHub — you can read exactly what it does.</li>
         </ul>
 
         <!-- AdSlot inline: entre secciones -->
@@ -320,13 +354,13 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
                data-full-width-responsive="true"></ins>
         </div>
 
-        <h2>Why it's different</h2>
-        <ul class="list">
-          <li><strong>No Math.random() pitfalls.</strong> Many online generators still use Math.random(), which is predictable.</li>
-          <li><strong>No network round-trips.</strong> Passwords never leave your browser.</li>
-          <li><strong>No signup, no ads blockers, no paywall.</strong> Free, instant, unlimited.</li>
-          <li><strong>Real entropy readout.</strong> Each password shows its entropy in bits and a strength rating.</li>
-          <li><strong>Honest about the trade-off.</strong> A random string is stronger but harder to remember &mdash; <a href="https://xkcd.com/936/" target="_blank" rel="noopener">xkcd #936</a>.</li>
+        <h2 data-i18n="diffTitle">Why it's different</h2>
+        <ul class="list" id="listDiff">
+          <li><strong data-i18n="d1 t"></strong> Many online generators still use Math.random(), which is predictable.</li>
+          <li><strong data-i18n="d2 t"></strong> Passwords never leave your browser.</li>
+          <li><strong data-i18n="d3 t"></strong> Free, instant, unlimited.</li>
+          <li><strong data-i18n="d4 t"></strong> Each password shows its entropy in bits and a strength rating.</li>
+          <li><strong data-i18n="d5 t"></strong> A random string is stronger but harder to remember — <a href="https://xkcd.com/936/" target="_blank" rel="noopener">xkcd #936</a>.</li>
         </ul>
 
         <!-- AdSlot inline: antes de FAQ -->
@@ -339,19 +373,19 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
                data-full-width-responsive="true"></ins>
         </div>
 
-        <h2>FAQ</h2>
-        <div class="faq">
+        <h2 data-i18n="faqTitle">FAQ</h2>
+        <div class="faq" id="faqBox">
           <details open>
-            <summary>Is this password generator secure?</summary>
-            <p>Yes &mdash; it uses the Web Crypto API (crypto.getRandomValues), the browser's cryptographically secure random source, and runs entirely client-side.</p>
+            <summary data-i18n="f1q">Is this password generator secure?</summary>
+            <p data-i18n="f1a">Yes — it uses the Web Crypto API (crypto.getRandomValues), the browser’s cryptographically secure random source, and runs entirely client-side.</p>
           </details>
           <details>
-            <summary>Do you store the passwords generated?</summary>
-            <p>No. Nothing is transmitted or stored. There is no server involved in generating your password.</p>
+            <summary data-i18n="f2q">Do you store the passwords generated?</summary>
+            <p data-i18n="f2a">No. Nothing is transmitted or stored. There is no server involved in generating your password.</p>
           </details>
           <details>
-            <summary>How is this different from other password generators?</summary>
-            <p>No Math.random(), no server round-trip, no sign-up, no hard limits, and an honest entropy readout.</p>
+            <summary data-i18n="f3q">How is this different from other password generators?</summary>
+            <p data-i18n="f3a">No Math.random(), no server round-trip, no sign-up, no hard limits, and an honest entropy readout.</p>
           </details>
         </div>
 
@@ -389,13 +423,213 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
   </div>
 
   <footer class="site-footer">
-    Free &amp; private password generator &middot;
-    <a href="https://github.com/gabrielcarrerasalbiol/securepass" rel="noopener">source code</a> &middot;
-    Powered by <strong>Graphitek</strong>
+    <span data-i18n="footerText">Free &amp; private password generator</span> &middot;
+    <a href="https://github.com/gabrielcarrerasalbiol/securepass" rel="noopener" data-i18n="sourceCode">source code</a> &middot;
+    <span data-i18n="poweredBy">Powered by</span> <strong>Graphitek</strong>
   </footer>
 
   <script>
-    // Push de todas las unidades AdSense de la página
+  (function () {
+    'use strict';
+
+    /* ================= I18N ================= */
+    var I18N = {"en": {"name": "English", "flag": "🇬🇧", "title": "Secure Password Generator — Client-Side Only | securepass.click", "desc": "Generate strong random passwords in your browser. No server, no tracking, no data sent. Uses the Web Crypto API (crypto.getRandomValues) — cryptographically secure randomness, 100% client-side.", "tagline": "Professional client-side password generation", "h1": "Secure Password Generator", "sub": "Strong random passwords, generated locally in your browser. Nothing leaves your device.", "generate": "Generate Password", "copy": "Copy", "copied": "Copied!", "placeholder": "Click “Generate Password”", "strength": "Strength", "entropy": "Entropy", "bits": "bits", "length": "Length", "weak": "Weak", "fair": "Fair", "good": "Good", "strong": "Strong", "secureTitle": "Why it’s secure", "diffTitle": "Why it’s different", "faqTitle": "FAQ", "footerText": "Free & private password generator", "sourceCode": "source code", "poweredBy": "Powered by", "langLabel": "Language", "s1t": "Cryptographically secure randomness.", "s1d": "Uses <code>window.crypto.getRandomValues()</code> (the Web Crypto API) — not <code>Math.random()</code>.", "d1t": "No Math.random() pitfalls.", "d1d": "Many online generators still use Math.random(), which is predictable.", "s2t": "100% client-side.", "s2d": "The generator runs entirely in your browser. No password, keystroke or usage data is ever sent to a server.", "d2t": "No network round-trips.", "d2d": "Passwords never leave your browser.", "s3t": "No account, no cookies, no logs.", "s3d": "There is nothing to sign up for and nothing stored.", "d3t": "No signup, no ads blockers, no paywall.", "d3d": "Free, instant, unlimited.", "s4t": "Works offline.", "s4d": "Once the page has loaded you can generate passwords with your network disconnected.", "d4t": "Real entropy readout.", "d4d": "Each password shows its entropy in bits and a strength rating.", "s5t": "Open source.", "s5d": "The full code is public on GitHub — you can read exactly what it does.", "d5t": "Honest about the trade-off.", "d5d": "A random string is stronger but harder to remember — <a href=\"https://xkcd.com/936/\" target=\"_blank\" rel=\"noopener\">xkcd #936</a>.", "f1q": "Is this password generator secure?", "f1a": "Yes — it uses the Web Crypto API (crypto.getRandomValues), the browser’s cryptographically secure random source, and runs entirely client-side.", "f2q": "Do you store the passwords generated?", "f2a": "No. Nothing is transmitted or stored. There is no server involved in generating your password.", "f3q": "How is this different from other password generators?", "f3a": "No Math.random(), no server round-trip, no sign-up, no hard limits, and an honest entropy readout."}, "es": {"name": "Español", "flag": "🇪🇸", "title": "Generador de Contraseñas Seguras — 100 % en el navegador | securepass.click", "desc": "Genera contraseñas aleatorias seguras en tu navegador. Sin servidor, sin rastreo, sin enviar datos. Usa la Web Crypto API (crypto.getRandomValues): aleatoriedad criptográficamente segura, 100 % en el cliente.", "tagline": "Generación profesional de contraseñas en el navegador", "h1": "Generador de Contraseñas Seguras", "sub": "Contraseñas aleatorias fuertes, generadas localmente en tu navegador. Nada sale de tu dispositivo.", "generate": "Generar Contraseña", "copy": "Copiar", "copied": "¡Copiado!", "placeholder": "Haz clic en «Generar Contraseña»", "strength": "Seguridad", "entropy": "Entropía", "bits": "bits", "length": "Longitud", "weak": "Débil", "fair": "Aceptable", "good": "Buena", "strong": "Fuerte", "secureTitle": "Por qué es seguro", "diffTitle": "Por qué es diferente", "faqTitle": "Preguntas frecuentes", "footerText": "Generador de contraseñas gratuito y privado", "sourceCode": "código fuente", "poweredBy": "Con la tecnología de", "langLabel": "Idioma", "s1t": "Aleatoriedad criptográficamente segura.", "s1d": "Usa <code>window.crypto.getRandomValues()</code> (la Web Crypto API), no <code>Math.random()</code>.", "d1t": "Sin trampas de Math.random().", "d1d": "Muchos generadores online siguen usando Math.random(), que es predecible.", "s2t": "100 % en el navegador.", "s2d": "El generador funciona íntegramente en tu navegador. Ninguna contraseña, pulsación ni dato de uso se envía a un servidor.", "d2t": "Sin viajes de red.", "d2d": "Las contraseñas nunca salen de tu navegador.", "s3t": "Sin cuenta, sin cookies, sin registros.", "s3d": "No hay nada que crear ni nada que se almacene.", "d3t": "Sin registro, sin bloqueadores, sin muro de pago.", "d3d": "Gratis, instantáneo e ilimitado.", "s4t": "Funciona sin conexión.", "s4d": "Una vez cargada la página puedes generar contraseñas con la red desconectada.", "d4t": "Lectura real de entropía.", "d4d": "Cada contraseña muestra su entropía en bits y su nivel de seguridad.", "s5t": "Código abierto.", "s5d": "Todo el código es público en GitHub: puedes leer exactamente lo que hace.", "d5t": "Honesto sobre el compromiso.", "d5d": "Una cadena aleatoria es más fuerte pero más difícil de recordar: <a href=\"https://xkcd.com/936/\" target=\"_blank\" rel=\"noopener\">xkcd #936</a>.", "f1q": "¿Es seguro este generador de contraseñas?", "f1a": "Sí: usa la Web Crypto API (crypto.getRandomValues), la fuente aleatoria criptográficamente segura del navegador, y funciona íntegramente en el cliente.", "f2q": "¿Guardáis las contraseñas generadas?", "f2a": "No. No se transmite ni se almacena nada. No hay ningún servidor implicado en generar tu contraseña.", "f3q": "¿En qué se diferencia de otros generadores?", "f3a": "Sin Math.random(), sin ida y vuelta al servidor, sin registro, sin límites y con una lectura honesta de la entropía."}, "fr": {"name": "Français", "flag": "🇫🇷", "title": "Générateur de mots de passe sécurisés — 100 % dans le navigateur | securepass.click", "desc": "Générez des mots de passe aléatoires robustes dans votre navigateur. Aucun serveur, aucun suivi, aucune donnée envoyée. Utilise la Web Crypto API (crypto.getRandomValues) : aléa cryptographiquement sûr, 100 % côté client.", "tagline": "Génération professionnelle de mots de passe côté client", "h1": "Générateur de mots de passe sécurisés", "sub": "Des mots de passe aléatoires robustes, générés localement dans votre navigateur. Rien ne quitte votre appareil.", "generate": "Générer le mot de passe", "copy": "Copier", "copied": "Copié !", "placeholder": "Cliquez sur « Générer le mot de passe »", "strength": "Robustesse", "entropy": "Entropie", "bits": "bits", "length": "Longueur", "weak": "Faible", "fair": "Moyen", "good": "Bon", "strong": "Fort", "secureTitle": "Pourquoi il est sécurisé", "diffTitle": "Pourquoi il est différent", "faqTitle": "FAQ", "footerText": "Générateur de mots de passe gratuit et privé", "sourceCode": "code source", "poweredBy": "Propulsé par", "langLabel": "Langue", "s1t": "Aléa cryptographiquement sûr.", "s1d": "Utilise <code>window.crypto.getRandomValues()</code> (Web Crypto API), pas <code>Math.random()</code>.", "d1t": "Aucun piège de Math.random().", "d1d": "Beaucoup de générateurs en ligne utilisent encore Math.random(), qui est prévisible.", "s2t": "100 % côté client.", "s2d": "Le générateur fonctionne entièrement dans votre navigateur. Aucun mot de passe, frappe ou donnée d’usage n’est envoyé à un serveur.", "d2t": "Aucun aller-retour réseau.", "d2d": "Les mots de passe ne quittent jamais votre navigateur.", "s3t": "Aucun compte, aucun cookie, aucun journal.", "s3d": "Rien à créer et rien n’est stocké.", "d3t": "Sans inscription, sans bloqueur, sans mur de paiement.", "d3d": "Gratuit, instantané, illimité.", "s4t": "Fonctionne hors ligne.", "s4d": "Une fois la page chargée, vous pouvez générer des mots de passe réseau déconnecté.", "d4t": "Mesure réelle de l’entropie.", "d4d": "Chaque mot de passe affiche son entropie en bits et sa robustesse.", "s5t": "Open source.", "s5d": "Tout le code est public sur GitHub : vous pouvez lire exactement ce qu’il fait.", "d5t": "Honnête sur le compromis.", "d5d": "Une chaîne aléatoire est plus forte mais plus difficile à retenir : <a href=\"https://xkcd.com/936/\" target=\"_blank\" rel=\"noopener\">xkcd #936</a>.", "f1q": "Ce générateur est-il sécurisé ?", "f1a": "Oui : il utilise la Web Crypto API (crypto.getRandomValues), la source aléatoire cryptographiquement sûre du navigateur, et fonctionne entièrement côté client.", "f2q": "Stockez-vous les mots de passe générés ?", "f2a": "Non. Rien n’est transmis ni stocké. Aucun serveur n’intervient dans la génération.", "f3q": "En quoi diffère-t-il des autres générateurs ?", "f3a": "Pas de Math.random(), pas d’aller-retour serveur, pas d’inscription, pas de limites et une mesure d’entropie honnête."}, "de": {"name": "Deutsch", "flag": "🇩🇪", "title": "Sicherer Passwortgenerator — 100 % im Browser | securepass.click", "desc": "Erzeuge starke Zufallspasswörter im Browser. Kein Server, kein Tracking, keine Datenübertragung. Nutzt die Web Crypto API (crypto.getRandomValues): kryptografisch sichere Zufälligkeit, 100 % clientseitig.", "tagline": "Professionelle Passwortgenerierung im Browser", "h1": "Sicherer Passwortgenerator", "sub": "Starke Zufallspasswörter, lokal in deinem Browser erzeugt. Nichts verlässt dein Gerät.", "generate": "Passwort erzeugen", "copy": "Kopieren", "copied": "Kopiert!", "placeholder": "Klicke auf „Passwort erzeugen“", "strength": "Stärke", "entropy": "Entropie", "bits": "Bits", "length": "Länge", "weak": "Schwach", "fair": "Mittel", "good": "Gut", "strong": "Stark", "secureTitle": "Warum es sicher ist", "diffTitle": "Warum es anders ist", "faqTitle": "FAQ", "footerText": "Kostenloser & privater Passwortgenerator", "sourceCode": "Quellcode", "poweredBy": "Bereitgestellt von", "langLabel": "Sprache", "s1t": "Kryptografisch sichere Zufälligkeit.", "s1d": "Nutzt <code>window.crypto.getRandomValues()</code> (Web Crypto API) — nicht <code>Math.random()</code>.", "d1t": "Keine Math.random()-Falle.", "d1d": "Viele Online-Generatoren nutzen immer noch Math.random(), was vorhersagbar ist.", "s2t": "100 % clientseitig.", "s2d": "Der Generator läuft komplett in deinem Browser. Kein Passwort, kein Tastendruck und keine Nutzungsdaten werden an einen Server gesendet.", "d2t": "Keine Netzwerk-Roundtrips.", "d2d": "Passwörter verlassen deinen Browser nie.", "s3t": "Kein Konto, keine Cookies, keine Logs.", "s3d": "Es gibt nichts zu registrieren und es wird nichts gespeichert.", "d3t": "Keine Anmeldung, keine Blocker, keine Bezahlschranke.", "d3d": "Kostenlos, sofort, unbegrenzt.", "s4t": "Funktioniert offline.", "s4d": "Nach dem Laden der Seite kannst du Passwörter auch ohne Netzwerk erzeugen.", "d4t": "Echte Entropie-Anzeige.", "d4d": "Jedes Passwort zeigt seine Entropie in Bit und seine Stärke.", "s5t": "Open Source.", "s5d": "Der gesamte Code ist auf GitHub öffentlich — du kannst genau nachlesen, was er tut.", "d5t": "Ehrlich zum Kompromiss.", "d5d": "Eine Zufallszeichenfolge ist stärker, aber schwerer zu merken: <a href=\"https://xkcd.com/936/\" target=\"_blank\" rel=\"noopener\">xkcd #936</a>.", "f1q": "Ist dieser Passwortgenerator sicher?", "f1a": "Ja — er nutzt die Web Crypto API (crypto.getRandomValues), die kryptografisch sichere Zufallsquelle des Browsers, und läuft vollständig clientseitig.", "f2q": "Speichert ihr die erzeugten Passwörter?", "f2a": "Nein. Es wird nichts übertragen oder gespeichert. Bei der Erzeugung ist kein Server beteiligt.", "f3q": "Worin unterscheidet er sich von anderen Generatoren?", "f3a": "Kein Math.random(), kein Server-Roundtrip, keine Anmeldung, keine Limits und eine ehrliche Entropie-Anzeige."}, "it": {"name": "Italiano", "flag": "🇮🇹", "title": "Generatore di password sicure — 100% nel browser | securepass.click", "desc": "Genera password casuali robuste nel tuo browser. Nessun server, nessun tracciamento, nessun dato inviato. Usa la Web Crypto API (crypto.getRandomValues): casualità crittograficamente sicura, 100% lato client.", "tagline": "Generazione professionale di password lato client", "h1": "Generatore di password sicure", "sub": "Password casuali robuste, generate localmente nel tuo browser. Nulla lascia il tuo dispositivo.", "generate": "Genera password", "copy": "Copia", "copied": "Copiato!", "placeholder": "Clicca su «Genera password»", "strength": "Robustezza", "entropy": "Entropia", "bits": "bit", "length": "Lunghezza", "weak": "Debole", "fair": "Media", "good": "Buona", "strong": "Forte", "secureTitle": "Perché è sicuro", "diffTitle": "Perché è diverso", "faqTitle": "FAQ", "footerText": "Generatore di password gratuito e privato", "sourceCode": "codice sorgente", "poweredBy": "Realizzato da", "langLabel": "Lingua", "s1t": "Casualità crittograficamente sicura.", "s1d": "Usa <code>window.crypto.getRandomValues()</code> (Web Crypto API), non <code>Math.random()</code>.", "d1t": "Niente insidie di Math.random().", "d1d": "Molti generatori online usano ancora Math.random(), che è prevedibile.", "s2t": "100% lato client.", "s2d": "Il generatore funziona interamente nel browser. Nessuna password, nessun tasto premuto e nessun dato d’uso viene inviato a un server.", "d2t": "Nessun viaggio di rete.", "d2d": "Le password non lasciano mai il browser.", "s3t": "Nessun account, nessun cookie, nessun log.", "s3d": "Non c’è nulla da registrare e nulla viene memorizzato.", "d3t": "Nessuna registrazione, nessun blocco, nessun muro a pagamento.", "d3d": "Gratuito, istantaneo, illimitato.", "s4t": "Funziona offline.", "s4d": "Una volta caricata la pagina puoi generare password con la rete scollegata.", "d4t": "Lettura reale dell’entropia.", "d4d": "Ogni password mostra la sua entropia in bit e la sua robustezza.", "s5t": "Open source.", "s5d": "L’intero codice è pubblico su GitHub: puoi leggere esattamente cosa fa.", "d5t": "Onesto sul compromesso.", "d5d": "Una stringa casuale è più forte ma più difficile da ricordare: <a href=\"https://xkcd.com/936/\" target=\"_blank\" rel=\"noopener\">xkcd #936</a>.", "f1q": "Questo generatore di password è sicuro?", "f1a": "Sì: usa la Web Crypto API (crypto.getRandomValues), la fonte casuale crittograficamente sicura del browser, e funziona interamente lato client.", "f2q": "Conservate le password generate?", "f2a": "No. Nulla viene trasmesso o memorizzato. Nella generazione non partecipa alcun server.", "f3q": "Come differisce dagli altri generatori?", "f3a": "Niente Math.random(), nessun roundtrip al server, nessuna registrazione, nessun limite e una lettura onesta dell’entropia."}, "pt": {"name": "Português", "flag": "🇵🇹", "title": "Gerador de senhas seguras — 100% no navegador | securepass.click", "desc": "Gere senhas aleatórias fortes no seu navegador. Sem servidor, sem rastreamento, sem enviar dados. Usa a Web Crypto API (crypto.getRandomValues): aleatoriedade criptograficamente segura, 100% no cliente.", "tagline": "Geração profissional de senhas no navegador", "h1": "Gerador de senhas seguras", "sub": "Senhas aleatórias fortes, geradas localmente no seu navegador. Nada sai do seu dispositivo.", "generate": "Gerar senha", "copy": "Copiar", "copied": "Copiado!", "placeholder": "Clique em «Gerar senha»", "strength": "Força", "entropy": "Entropia", "bits": "bits", "length": "Comprimento", "weak": "Fraca", "fair": "Razoável", "good": "Boa", "strong": "Forte", "secureTitle": "Por que é seguro", "diffTitle": "Por que é diferente", "faqTitle": "FAQ", "footerText": "Gerador de senhas gratuito e privado", "sourceCode": "código-fonte", "poweredBy": "Desenvolvido por", "langLabel": "Idioma", "s1t": "Aleatoriedade criptograficamente segura.", "s1d": "Usa <code>window.crypto.getRandomValues()</code> (Web Crypto API), não <code>Math.random()</code>.", "d1t": "Sem armadilhas do Math.random().", "d1d": "Muitos geradores online ainda usam Math.random(), que é previsível.", "s2t": "100% no navegador.", "s2d": "O gerador funciona inteiramente no seu navegador. Nenhuma senha, tecla ou dado de uso é enviado a um servidor.", "d2t": "Sem idas e vindas à rede.", "d2d": "As senhas nunca saem do seu navegador.", "s3t": "Sem conta, sem cookies, sem registros.", "s3d": "Não há nada para criar e nada é armazenado.", "d3t": "Sem cadastro, sem bloqueadores, sem muro de pagamento.", "d3d": "Gratuito, instantâneo, ilimitado.", "s4t": "Funciona offline.", "s4d": "Depois que a página carrega, você pode gerar senhas com a rede desconectada.", "d4t": "Leitura real de entropia.", "d4d": "Cada senha mostra sua entropia em bits e seu nível de força.", "s5t": "Código aberto.", "s5d": "Todo o código é público no GitHub: você pode ler exatamente o que ele faz.", "d5t": "Honesto sobre o trade-off.", "d5d": "Uma sequência aleatória é mais forte, mas mais difícil de lembrar: <a href=\"https://xkcd.com/936/\" target=\"_blank\" rel=\"noopener\">xkcd #936</a>.", "f1q": "Este gerador de senhas é seguro?", "f1a": "Sim — usa a Web Crypto API (crypto.getRandomValues), a fonte aleatória criptograficamente segura do navegador, e roda inteiramente no cliente.", "f2q": "Vocês guardam as senhas geradas?", "f2a": "Não. Nada é transmitido ou armazenado. Não há servidor envolvido na geração da senha.", "f3q": "Como ele difere de outros geradores?", "f3a": "Sem Math.random(), sem ida e volta ao servidor, sem cadastro, sem limites e com uma leitura honesta da entropia."}, "nl": {"name": "Nederlands", "flag": "🇳🇱", "title": "Veilig wachtwoordgenerator — 100% in de browser | securepass.click", "desc": "Genereer sterke willekeurige wachtwoorden in je browser. Geen server, geen tracking, geen data verstuurd. Gebruikt de Web Crypto API (crypto.getRandomValues): cryptografisch veilige willekeur, 100% client-side.", "tagline": "Professionele wachtwoordgeneratie in de browser", "h1": "Veilig wachtwoordgenerator", "sub": "Sterke willekeurige wachtwoorden, lokaal in je browser gegenereerd. Er verlaat niets je apparaat.", "generate": "Wachtwoord genereren", "copy": "Kopiëren", "copied": "Gekopieerd!", "placeholder": "Klik op «Wachtwoord genereren»", "strength": "Sterkte", "entropy": "Entropie", "bits": "bits", "length": "Lengte", "weak": "Zwak", "fair": "Gemiddeld", "good": "Goed", "strong": "Sterk", "secureTitle": "Waarom het veilig is", "diffTitle": "Waarom het anders is", "faqTitle": "FAQ", "footerText": "Gratis & privé wachtwoordgenerator", "sourceCode": "broncode", "poweredBy": "Mogelijk gemaakt door", "langLabel": "Taal", "s1t": "Cryptografisch veilige willekeur.", "s1d": "Gebruikt <code>window.crypto.getRandomValues()</code> (Web Crypto API), niet <code>Math.random()</code>.", "d1t": "Geen Math.random()-problemen.", "d1d": "Veel online generators gebruiken nog steeds Math.random(), dat voorspelbaar is.", "s2t": "100% client-side.", "s2d": "De generator draait volledig in je browser. Er wordt geen wachtwoord, toetsaanslag of gebruiksdata naar een server gestuurd.", "d2t": "Geen netwerkverkeer.", "d2d": "Wachtwoorden verlaten je browser nooit.", "s3t": "Geen account, geen cookies, geen logs.", "s3d": "Er is niets om aan te melden en er wordt niets opgeslagen.", "d3t": "Geen registratie, geen blockers, geen betaalmuur.", "d3d": "Gratis, direct, onbeperkt.", "s4t": "Werkt offline.", "s4d": "Zodra de pagina geladen is, kun je wachtwoorden genereren met het netwerk losgekoppeld.", "d4t": "Echte entropie-weergave.", "d4d": "Elk wachtwoord toont zijn entropie in bits en zijn sterkte.", "s5t": "Open source.", "s5d": "De volledige code is openbaar op GitHub — je kunt precies lezen wat hij doet.", "d5t": "Eerlijk over de afweging.", "d5d": "Een willekeurige reeks is sterker maar lastiger te onthouden: <a href=\"https://xkcd.com/936/\" target=\"_blank\" rel=\"noopener\">xkcd #936</a>.", "f1q": "Is deze wachtwoordgenerator veilig?", "f1a": "Ja — hij gebruikt de Web Crypto API (crypto.getRandomValues), de cryptografisch veilige willekeurbron van de browser, en draait volledig client-side.", "f2q": "Bewaart u de gegenereerde wachtwoorden?", "f2a": "Nee. Er wordt niets verstuurd of opgeslagen. Er is geen server betrokken bij het genereren.", "f3q": "Hoe verschilt hij van andere generators?", "f3a": "Geen Math.random(), geen server-ronde, geen registratie, geen limieten en een eerlijke entropie-weergave."}, "pl": {"name": "Polski", "flag": "🇵🇱", "title": "Bezpieczny generator haseł — 100% w przeglądarce | securepass.click", "desc": "Generuj silne losowe hasła w przeglądarce. Bez serwera, bez śledzenia, bez wysyłania danych. Używa Web Crypto API (crypto.getRandomValues): kryptograficznie bezpieczna losowość, w 100% po stronie klienta.", "tagline": "Profesjonalna generacja haseł w przeglądarce", "h1": "Bezpieczny generator haseł", "sub": "Silne losowe hasła generowane lokalnie w Twojej przeglądarce. Nic nie opuszcza urządzenia.", "generate": "Generuj hasło", "copy": "Kopiuj", "copied": "Skopiowano!", "placeholder": "Kliknij „Generuj hasło”", "strength": "Siła", "entropy": "Entropia", "bits": "bitów", "length": "Długość", "weak": "Słabe", "fair": "Średnie", "good": "Dobre", "strong": "Mocne", "secureTitle": "Dlaczego jest bezpieczny", "diffTitle": "Dlaczego jest inny", "faqTitle": "FAQ", "footerText": "Darmowy i prywatny generator haseł", "sourceCode": "kod źródłowy", "poweredBy": "Napędzane przez", "langLabel": "Język", "s1t": "Kryptograficznie bezpieczna losowość.", "s1d": "Używa <code>window.crypto.getRandomValues()</code> (Web Crypto API), a nie <code>Math.random()</code>.", "d1t": "Bez pułapek Math.random().", "d1d": "Wiele generatorów online wciąż używa Math.random(), który jest przewidywalny.", "s2t": "W 100% po stronie klienta.", "s2d": "Generator działa w całości w Twojej przeglądarce. Żadne hasło, naciśnięcie klawisza ani dane o użyciu nie trafiają na serwer.", "d2t": "Bez podróży do serwera.", "d2d": "Hasła nigdy nie opuszczają przeglądarki.", "s3t": "Bez konta, bez ciasteczek, bez logów.", "s3d": "Nie trzeba się rejestrować i nic nie jest zapisywane.", "d3t": "Bez rejestracji, bez blokerów, bez paywallu.", "d3d": "Darmowe, natychmiastowe, bez limitu.", "s4t": "Działa offline.", "s4d": "Po załadowaniu strony możesz generować hasła przy odłączonej sieci.", "d4t": "Prawdziwy odczyt entropii.", "d4d": "Każde hasło pokazuje swoją entropię w bitach i siłę.", "s5t": "Open source.", "s5d": "Cały kod jest publiczny na GitHubie — możesz dokładnie zobaczyć, co robi.", "d5t": "Uczciwie o kompromisie.", "d5d": "Losowy ciąg znaków jest silniejszy, ale trudniejszy do zapamiętania: <a href=\"https://xkcd.com/936/\" target=\"_blank\" rel=\"noopener\">xkcd #936</a>.", "f1q": "Czy ten generator haseł jest bezpieczny?", "f1a": "Tak — używa Web Crypto API (crypto.getRandomValues), kryptograficznie bezpiecznego źródła losowości przeglądarki, i działa w całości po stronie klienta.", "f2q": "Czy zapisujecie wygenerowane hasła?", "f2a": "Nie. Nic nie jest przesyłane ani zapisywane. Generowanie haseł nie angażuje żadnego serwera.", "f3q": "Czym różni się od innych generatorów?", "f3a": "Brak Math.random(), brak podróży do serwera, brak rejestracji, brak limitów i uczciwy odczyt entropii."}, "ja": {"name": "日本語", "flag": "🇯🇵", "title": "安全なパスワード生成器 — 100% ブラウザ内 | securepass.click", "desc": "ブラウザ内で強力なランダムパスワードを生成。サーバーなし、トラッキングなし、送信データなし。Web Crypto API（crypto.getRandomValues）使用：暗号学的に安全な乱数、100% クライアントサイド。", "tagline": "ブラウザで完結するプロレベルのパスワード生成", "h1": "安全なパスワード生成器", "sub": "強力なランダムパスワードをブラウザ内で生成。データは端末から出ません。", "generate": "パスワードを生成", "copy": "コピー", "copied": "コピーしました", "placeholder": "「パスワードを生成」をクリック", "strength": "強度", "entropy": "エントロピー", "bits": "ビット", "length": "長さ", "weak": "弱い", "fair": "普通", "good": "良い", "strong": "強い", "secureTitle": "なぜ安全なのか", "diffTitle": "何が違うのか", "faqTitle": "よくある質問", "footerText": "無料・プライベートなパスワード生成器", "sourceCode": "ソースコード", "poweredBy": "提供", "langLabel": "言語", "s1t": "暗号学的に安全な乱数。", "s1d": "<code>window.crypto.getRandomValues()</code>（Web Crypto API）を使用。<code>Math.random()</code> ではありません。", "d1t": "Math.random() の罠なし。", "d1d": "多くのオンライン生成器はまだ予測可能な Math.random() を使っています。", "s2t": "100% クライアントサイド。", "s2d": "生成はすべてブラウザ内で実行され、パスワード・入力内容・利用データがサーバーに送信されることはありません。", "d2t": "ネットワーク往復なし。", "d2d": "パスワードがブラウザの外に出ることはありません。", "s3t": "アカウント不要、Cookie不要、ログなし。", "s3d": "登録するものはなく、保存されるものもありません。", "d3t": "登録不要、ブロッカー不要、ペイウォールなし。", "d3d": "無料、即座に、無制限。", "s4t": "オフラインでも動作。", "s4d": "ページを読み込んだ後は、ネットワークを切断した状態でもパスワードを生成できます。", "d4t": "実際のエントロピー表示。", "d4d": "各パスワードのエントロピー（ビット数）と強度を表示します。", "s5t": "オープンソース。", "s5d": "コードはすべて GitHub で公開されており、何をしているかを確認できます。", "d5t": "トレードオフを正直に。", "d5d": "ランダム文字列は强大ですが記憶しづらいです：<a href=\"https://xkcd.com/936/\" target=\"_blank\" rel=\"noopener\">xkcd #936</a>。", "f1q": "このパスワード生成器は安全ですか？", "f1a": "はい。Web Crypto API（crypto.getRandomValues、ブラウザの暗号学的に安全な乱数源）を使用し、100% クライアントサイドで動作します。", "f2q": "生成したパスワードは保存されますか？", "f2a": "いいえ。送信も保存もされません。生成にサーバーは関与しません。", "f3q": "他の生成器との違いは何ですか？", "f3a": "Math.random() なし、サーバー往復なし、登録不要、上限なし、そして正確なエントロピー表示です。"}, "zh": {"name": "中文", "flag": "🇨🇳", "title": "安全密码生成器 — 100% 浏览器内运行 | securepass.click", "desc": "在浏览器中生成高强度随机密码。无需服务器、无追踪、不发送任何数据。使用 Web Crypto API（crypto.getRandomValues）：密码学安全随机数，100% 客户端运行。", "tagline": "浏览器内的专业密码生成", "h1": "安全密码生成器", "sub": "在您的浏览器本地生成高强度随机密码。数据绝不离开您的设备。", "generate": "生成密码", "copy": "复制", "copied": "已复制", "placeholder": "点击「生成密码」", "strength": "强度", "entropy": "熵值", "bits": "比特", "length": "长度", "weak": "弱", "fair": "一般", "good": "良好", "strong": "强", "secureTitle": "为什么安全", "diffTitle": "有何不同", "faqTitle": "常见问题", "footerText": "免费且注重隐私的密码生成器", "sourceCode": "源代码", "poweredBy": "由", "langLabel": "语言", "s1t": "密码学安全的随机数。", "s1d": "使用 <code>window.crypto.getRandomValues()</code>（Web Crypto API），而非 <code>Math.random()</code>。", "d1t": "没有 Math.random() 的陷阱。", "d1d": "许多在线生成器仍在使用可预测的 Math.random()。", "s2t": "100% 客户端运行。", "s2d": "生成过程完全在您的浏览器中进行。密码、按键记录或使用数据绝不会发送到任何服务器。", "d2t": "没有网络往返。", "d2d": "密码永远不离开您的浏览器。", "s3t": "无需账号、无 Cookie、无日志。", "s3d": "无需注册，也不会存储任何内容。", "d3t": "无需注册、无拦截弹窗、无付费墙。", "d3d": "免费、即时、无限制。", "s4t": "离线可用。", "s4d": "页面加载后，即使断开网络也能生成密码。", "d4t": "真实的熵值显示。", "d4d": "每个密码都会显示其比特熵值和强度评级。", "s5t": "开源。", "s5d": "全部代码在 GitHub 上公开，您可以清楚了解它的每一个功能。", "d5t": "坦诚说明取舍。", "d5d": "随机字符串更强，但也更难记住：<a href=\"https://xkcd.com/936/\" target=\"_blank\" rel=\"noopener\">xkcd #936</a>。", "f1q": "这个密码生成器安全吗？", "f1a": "是的——它使用 Web Crypto API（crypto.getRandomValues），即浏览器的密码学安全随机源，并完全在客户端运行。", "f2q": "你们会保存生成的密码吗？", "f2a": "不会。不会传输或存储任何内容。生成密码的过程不涉及任何服务器。", "f3q": "与其他密码生成器有何不同？", "f3a": "没有 Math.random()、没有服务器往返、无需注册、没有数量限制，并提供真实的熵值读数。"}};
+    var ORDER = ["en", "es", "fr", "de", "it", "pt", "nl", "pl", "ja", "zh"];
+    var current = 'en';
+
+    function t(key) { return (I18N[current] && I18N[current][key]) || (I18N.en[key] || ''); }
+
+    /* ================= GENERADOR ================= */
+    var CHARSETS = {
+      lower: 'abcdefghijklmnopqrstuvwxyz',
+      upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+      numbers: '0123456789',
+      symbols: '!@#$%^&*()-_=+[]{}|;:,.<>?/~`'
+    };
+
+    function $(id) { return document.getElementById(id); }
+
+    function buildCharset() {
+      var s = '';
+      if ($('optLower').checked) s += CHARSETS.lower;
+      if ($('optUpper').checked) s += CHARSETS.upper;
+      if ($('optNumbers').checked) s += CHARSETS.numbers;
+      if ($('optSymbols').checked) s += CHARSETS.symbols;
+      return s || CHARSETS.lower;
+    }
+
+    // Rejection sampling: evita el sesgo del modulo.
+    function secureRandomInt(max) {
+      var limit = Math.floor(0x100000000 / max) * max;
+      var buf = new Uint32Array(1);
+      var x;
+      do {
+        crypto.getRandomValues(buf);
+        x = buf[0];
+      } while (x >= limit);
+      return x % max;
+    }
+
+    function generate(length, charset) {
+      var out = '';
+      for (var i = 0; i < length; i++) out += charset[secureRandomInt(charset.length)];
+      return out;
+    }
+
+    function entropyBits(length, poolSize) { return length * Math.log2(poolSize); }
+
+    function strengthLabel(bits) {
+      if (bits < 40) return t('weak');
+      if (bits < 60) return t('fair');
+      if (bits < 80) return t('good');
+      return t('strong');
+    }
+
+    function regenerate() {
+      var length = parseInt($('length').value, 10);
+      var charset = buildCharset();
+      var pw = generate(length, charset);
+      $('passText').textContent = pw;
+      var bits = entropyBits(length, charset.length);
+      var cls = bits >= 80 ? 'good' : bits >= 60 ? 'fair' : bits < 40 ? 'weak' : '';
+      $('strengthInfo').textContent = t('strength') + ': ' + strengthLabel(bits);
+      $('strengthInfo').className = 'chip ' + cls;
+      $('entropyInfo').textContent = t('entropy') + ': ' + bits.toFixed(1) + ' ' + t('bits');
+    }
+
+    function copyPassword() {
+      var txt = $('passText').textContent;
+      var done = function () {
+        $('copyBtn').textContent = t('copied');
+        setTimeout(function () { $('copyBtn').textContent = t('copy'); }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        done();
+      }
+    }
+
+    /* ================= APLICAR IDIOMA ================= */
+    function renderList(el, prefix) {
+      if (!el) return;
+      var html = '';
+      for (var n = 1; n <= 5; n++) {
+        html += '<li><strong>' + t(prefix + n + 't') + '</strong> ' + t(prefix + n + 'd') + '</li>';
+      }
+      el.innerHTML = html;
+    }
+
+    function renderFaq() {
+      var box = $('faqBox');
+      if (!box) return;
+      var openState = [];
+      var items = box.querySelectorAll('details');
+      for (var i = 0; i < items.length; i++) openState.push(items[i].open);
+      var html = '';
+      for (var n = 1; n <= 3; n++) {
+        html += '<details' + (openState[n - 1] || n === 1 ? ' open' : '') + '>' +
+                '<summary>' + t('f' + n + 'q') + '</summary>' +
+                '<p>' + t('f' + n + 'a') + '</p></details>';
+      }
+      box.innerHTML = html;
+    }
+
+    function applyLang(code) {
+      current = ORDER.indexOf(code) >= 0 ? code : 'en';
+      document.documentElement.lang = current;
+
+      document.title = t('title');
+      var desc = t('desc');
+      var m = document.querySelector('meta[name="description"]');
+      if (m) m.content = desc;
+      var ogd = document.querySelector('meta[property="og:description"]');
+      if (ogd) ogd.content = desc;
+      var ogt = document.querySelector('meta[property="og:title"]');
+      if (ogt) ogt.textContent = t('tagline');
+      var twd = document.querySelector('meta[name="twitter:description"]');
+      if (twd) twd.content = desc;
+      var twt = document.querySelector('meta[name="twitter:title"]');
+      if (twt) twt.textContent = t('tagline');
+
+      var nodes = document.querySelectorAll('[data-i18n]');
+      for (var i = 0; i < nodes.length; i++) {
+        var key = nodes[i].getAttribute('data-i18n');
+        if (!key) continue;
+        if (key === 'strength' || key === 'entropy') continue; // los actualiza regenerate()
+        nodes[i].textContent = t(key);
+      }
+
+      renderList($('listSecure'), 's');
+      renderList($('listDiff'), 'd');
+      renderFaq();
+
+      var sel = $('langSelect');
+      if (sel) sel.value = current;
+
+      regenerate();
+    }
+
+    /* ================= SELECTOR ================= */
+    function buildSelector() {
+      var sel = $('langSelect');
+      for (var i = 0; i < ORDER.length; i++) {
+        var code = ORDER[i];
+        var opt = document.createElement('option');
+        opt.value = code;
+        opt.textContent = I18N[code].flag + ' ' + I18N[code].name;
+        sel.appendChild(opt);
+      }
+      sel.addEventListener('change', function (e) {
+        var code = e.target.value;
+        try { localStorage.setItem('sp-lang', code); } catch (err) {}
+        var url = new URL(window.location.href);
+        url.searchParams.set('lang', code);
+        window.history.replaceState({}, document.title, url.toString());
+        applyLang(code);
+      });
+    }
+
+    /* ================= INIT ================= */
+    function detectLang() {
+      var fromUrl = new URLSearchParams(window.location.search).get('lang');
+      if (fromUrl && ORDER.indexOf(fromUrl) >= 0) return fromUrl;
+      var saved = null;
+      try { saved = localStorage.getItem('sp-lang'); } catch (err) {}
+      if (saved && ORDER.indexOf(saved) >= 0) return saved;
+      var nav = (navigator.language || 'en').split('-')[0].toLowerCase();
+      if (ORDER.indexOf(nav) >= 0) return nav;
+      return 'en';
+    }
+
+    function init() {
+      buildSelector();
+      $('genBtn').addEventListener('click', regenerate);
+      $('copyBtn').addEventListener('click', copyPassword);
+      $('length').addEventListener('input', function () {
+        $('lengthValue').textContent = $('length').value;
+        regenerate();
+      });
+      var opts = ['optLower', 'optUpper', 'optNumbers', 'optSymbols'];
+      for (var i = 0; i < opts.length; i++) {
+        $(opts[i]).addEventListener('change', regenerate);
+      }
+      applyLang(detectLang());
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+    /* ================= ADSENSE ================= */
     (function () {
       function pushAds() {
         var units = document.querySelectorAll('.adsbygoogle:not([data-adsbygoogle-status])');
@@ -406,6 +640,7 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
       if (document.readyState === 'complete') pushAds();
       else window.addEventListener('load', pushAds);
     })();
+  })();
   </script>
 </body>
 </html>
