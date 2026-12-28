@@ -49,6 +49,19 @@
   }
   </script>
   <style>
+  /* Header banner estilos */
+  header.brand {
+    margin-bottom: 2rem;
+  }
+
+  /* Card central ajustado */
+  .card {
+    max-width: none;
+    width: 100%;
+    padding: 2rem 1.5rem;
+    box-shadow: 0 12px 36px rgba(0,0,0,.4);
+  }
+
     :root {
       --bg: #07070c;
       --bg-soft: #0d0d16;
@@ -357,7 +370,27 @@
   </style>
 </head>
 <body>
-  <main class="card">
+  <!-- Header banner con logo Graphitek -->
+  <header class="brand" style="text-align:center; margin-bottom:2rem;">
+    <!-- Logo Graphitek SVG -->
+    <svg width="280" height="65" style="margin:0 auto; display:block;" viewBox="0 0 640 130" role="img" aria-labelledby="title desc">
+      <title id="title">Graphitek</title>
+      <desc id="desc">Graphikit Development and Artworks logo</desc>
+      <g transform="translate(16,14)">
+        <path d="M18 8 L18 100" stroke="#F4A220" stroke-width="10" stroke-linecap="round"/>
+        <path d="M18 12 L50 42" stroke="#F4A220" stroke-width="10" stroke-linecap="round"/>
+        <path d="M56 10 L56 98" stroke="#1BA89A" stroke-width="10" stroke-linecap="round"/>
+        <path d="M56 10 L24 42" stroke="#1BA89A" stroke-width="10" stroke-linecap="round"/>
+        <path d="M24 88 L56 56" stroke="#E72631" stroke-width="10" stroke-linecap="round"/>
+        <path d="M56 98 L24 68" stroke="#43A047" stroke-width="10" stroke-linecap="round"/>
+      </g>
+      <text x="108" y="56" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="66" font-weight="500" letter-spacing="1.8">GRAPHITEK</text>
+      <text x="108" y="97" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="33" font-weight="300" letter-spacing="1.2">Development &amp; Artworks</text>
+    </svg>
+  </header>
+
+  <!-- Contenedor principal centrado -->
+  <div style="max-width:calc(100vw - 6rem); margin:0 auto; padding:0 1rem;">
     <h1>Secure Password Generator</h1>
     <p class="sub">Strong random passwords, generated locally in your browser. Nothing leaves your device.</p>
 
