@@ -65,6 +65,12 @@
         <label for="length">Length: <span id="lengthValue">20</span></label>
         <input type="range" id="length" min="8" max="64" value="20">
       </div>
+      <div class="opts">
+        <label><input type="checkbox" id="optLower" checked> a-z</label>
+        <label><input type="checkbox" id="optUpper" checked> A-Z</label>
+        <label><input type="checkbox" id="optNumbers" checked> 0-9</label>
+        <label><input type="checkbox" id="optSymbols" checked> !@#$…</label>
+      </div>
     </div>
 
     <h2>Why it's secure</h2>
@@ -176,9 +182,11 @@
     });
 
     // Also tie a few other things
-    document.getElementById('length').addEventListener('input', () => $('lengthValue').textContent = this.value);
-    $('length').addEventListener('input', regenerate);
-    $('optLower','optUpper','optNumbers','optSymbols').forEach(id => $(id).addEventListener('change', regenerate));
+    $('length').addEventListener('input', () => {
+      $('lengthValue').textContent = $('length').value;
+      regenerate();
+    });
+    ['optLower','optUpper','optNumbers','optSymbols'].forEach(id => $(id).addEventListener('change', regenerate));
     regenerate();
   </script>
 </body>
