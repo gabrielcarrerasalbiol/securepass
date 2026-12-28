@@ -64,4 +64,4 @@ _Built with ❤️ by Gabriel Carreras Albiol_
 
 ---
 
-_Despliegue: `securepass.click` (VPS Hetzner 62.238.38.25, nginx + Traefik + Let's Encrypt)_
+_Despliegue: `securepass.click` (nginx + Traefik + Let's Encrypt)_
