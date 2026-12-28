@@ -147,6 +147,14 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
 .opts input{accent-color:var(--accent);margin:0;cursor:pointer}
 .opts label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 
+/* ============ BLOQUES DE ANUNCIO IN-CONTENT ============ */
+.ad-inline{
+  width:100%;min-height:90px;margin:1.75rem 0;
+  display:flex;align-items:center;justify-content:center;
+  border:1px dashed var(--border);border-radius:12px;
+  background:rgba(255,255,255,.015);overflow:hidden;
+}
+
 /* ============ SECCIONES ============ */
 .card h2{
   font-size:1.02rem;font-weight:700;letter-spacing:-.01em;
@@ -202,6 +210,7 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
   .btn{padding:.85rem 1rem}
 }
 </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9331698202781198" crossorigin="anonymous"></script>
   <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W3M7RJCJ"></script>
   <script>
@@ -291,6 +300,16 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
           </div>
         </div>
 
+        <!-- AdSlot inline: tras el generador -->
+        <div class="ad-inline">
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-9331698202781198"
+               data-ad-slot="7098883399"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+        </div>
+
         <h2>Why it's secure</h2>
         <ul class="list">
           <li><strong>Cryptographically secure randomness.</strong> Uses <code>window.crypto.getRandomValues()</code> (the Web Crypto API) &mdash; not <code>Math.random()</code>.</li>
@@ -300,6 +319,16 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
           <li><strong>Open source.</strong> The full code is public on GitHub &mdash; you can read exactly what it does.</li>
         </ul>
 
+        <!-- AdSlot inline: entre secciones -->
+        <div class="ad-inline">
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-9331698202781198"
+               data-ad-slot="6422602686"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+        </div>
+
         <h2>Why it's different</h2>
         <ul class="list">
           <li><strong>No Math.random() pitfalls.</strong> Many online generators still use Math.random(), which is predictable.</li>
@@ -308,6 +337,16 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
           <li><strong>Real entropy readout.</strong> Each password shows its entropy in bits and a strength rating.</li>
           <li><strong>Honest about the trade-off.</strong> A random string is stronger but harder to remember &mdash; <a href="https://xkcd.com/936/" target="_blank" rel="noopener">xkcd #936</a>.</li>
         </ul>
+
+        <!-- AdSlot inline: antes de FAQ -->
+        <div class="ad-inline">
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-9331698202781198"
+               data-ad-slot="9178251825"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+        </div>
 
         <h2>FAQ</h2>
         <div class="faq">
@@ -323,6 +362,16 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
             <summary>How is this different from other password generators?</summary>
             <p>No Math.random(), no server round-trip, no sign-up, no hard limits, and an honest entropy readout.</p>
           </details>
+        </div>
+
+        <!-- AdSlot inline: tras FAQ -->
+        <div class="ad-inline">
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-9331698202781198"
+               data-ad-slot="7098883399"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
         </div>
       </div>
     </main>
@@ -355,7 +404,17 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
   </footer>
 
   <script>
-    (adsbygoogle = window.adsbygoogle || []).push({});
+    // Push de todas las unidades AdSense de la página
+    (function () {
+      function pushAds() {
+        var units = document.querySelectorAll('.adsbygoogle:not([data-adsbygoogle-status])');
+        for (var i = 0; i < units.length; i++) {
+          try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+        }
+      }
+      if (document.readyState === 'complete') pushAds();
+      else window.addEventListener('load', pushAds);
+    })();
   </script>
 </body>
 </html>
