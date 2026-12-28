@@ -151,20 +151,22 @@
       box-shadow: 0 0 0 3px rgba(0, 212, 170, .13);
     }
 
-    .copy {
-      position: absolute; top: 50%; right: .7rem;
-      transform: translateY(-50%);
+    .output {
+      position: relative;
+      padding-right: 3rem; /* espacio para el botón copy */
+    }
+    .output .copy {
+      position: absolute; top: .6rem; right: .5rem;
       background: var(--card-2);
       border: 1px solid var(--border);
       color: var(--fg);
-      font-size: .78rem; font-weight: 600;
-      padding: .45rem .8rem;
-      border-radius: 7px;
+      font-size: .76rem; font-weight: 600;
+      padding: .35rem .6rem;
+      border-radius: 6px;
       cursor: pointer;
-      transition: background .15s, border-color .15s, color .15s;
+      transition: background .12s, border-color .12s, color .12s;
     }
-    .copy:hover { background: #1f1f33; border-color: var(--accent-dim); color: var(--accent); }
-    .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .output .copy:hover { background: #1f1f33; border-color: var(--accent-dim); color: var(--accent); }
 
     .btn {
       width: 100%;
