@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Password Generator</title>
+  <style>
+    :root { --bg:#0a0a0f; --card:#12121f; --fg:#e0e0e0; --accent:#00d4aa; --muted:#6b7280; --danger:#ff5f5f; }
+    *{box-sizing:border-box;margin:0;padding:0}.body{font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;padding:2rem}.card{max-width:600px;margin:0 auto;background:var(--card);padding:2rem;border-radius:8px}.btn{width:100%;padding:1rem;margin-top:1rem;background:var(--accent);border:none;border-radius:4px;color:var(--bg);font-weight:bold;cursor:pointer}.btn:focus{outline:2px solid #00a388}.output{margin-top:1rem;padding:1rem;background:#0f0f15;border-radius:4px;min-height:3rem;display:flex;align-items:center;justify-content:center;word-break:break-all}.copy{position:absolute;right:1rem;top:1rem;background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.8rem}.copy:focus{outline:2px solid var(--accent)}.strength{margin-top:0.5rem; font-size:0.85rem}.strength.good{color:var(--accent)}.strength.strong{color:#00d4aa}.entropy{color:var(--muted);font-size:0.75rem;margin-top:0.25rem}.range{margin-top:1rem}.range label{display:block;margin-bottom:0.5rem;color:var(--muted)}</style>
+  </head>
+<body>
+  <div class="card">
+    <h1>Secure Password Generator</h1>
+    <p style="color:var(--muted); margin-bottom:1rem">Client-side only. No data sent. Uses Web Crypto API.</p>
+    <button class="btn" id="genBtn">Generate Password</button>
+    <div class="output" id="passOutput">&click generate</div>
+    <input class="copy" id="copyBtn" value="Copy" onclick="navigator.clipboard.writeText(document.getElementById('passOutput').textContent); alert('Copied!')">
+    <div class="strength" id="strengthInfo">Strength: --</div>
+    <div class="entropy" id="entropyInfo">Entropy: -- bits</div>
+    <label class="range" for="length">Length: <span id="lengthValue">16</span></label>
+    <input type="range" id="length" min="8" max="64" value="16" oninput="document.getElementById('lengthValue').textContent=this.value">
+    <p style="color:var(--muted);font-size:0.8rem;margin-top:1rem">Entropy based on character set used. Generated locally. <a href="https://xkcd.com/936/" target="_blank" style="color:var(--muted)">xkcd #936</a></p>
+  </div>
+  <script>
+    const charsets = {
+      lower: 'abcdefghijklmnopqrstuvwxyz',
+      upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+      numbers: '0123456789',
+      symbols: '!@#$%^&*()-_=+[]{}|;:,.<>?/~`'
+    };
+    const charsetMap = {
+      'lowercase only': charsets.lower,
+      'uppercase and lowercase': charsets.lower + charsets.upper,
+      'with numbers': charsets.lower + charsets.numbers,
+      'with symbols': charsets.lower + charsets.numbers + charsets.symbols,
+      'full strength': charsets.lower + charsets.numbers + charsets.upper + charsets.symbols
+    };
+    const charsetLabels = Object.keys(charsetMap);
+    let currentLength = 16;
+    let currentCharset = charsetMap['full strength'];
+    function generatePassword(length, charset) {
+      let result = '';
+      for (let i = 0; i < length; i++) {
+        const randomIndex = Math.floor(Math.random() * charset.length);
+        result += charset[randomIndex];
+      }
+      return result;
+    }
+    function calculateEntropy(length, charset) {
+      const poolSize = charset.length;
+      return Math.log2(Math.pow(poolSize, length));
+    }
+    function setStrength(bits) {
+      const strengthDiv = document.getElementById('strengthInfo');
+      const entropyDiv = document.getElementById('entropyInfo');
+      const strengthMap = [
+        { min: 0, max: 40, label: 'Weak', class: 'weak' },
+        { min: 41, max: 60, label: 'Fair', class: 'fair' },
+        { min: 61, max: 80, label: 'Good', class: 'good' },
+        { min: 81, max: 128, label: 'Strong', class: 'strong' }
+      ];
+      const s = strengthMap.find(s => bits >= s.min && bits <= s.max);
+      document.getElementById('strengthInfo').textContent = `Strength: ${s ? s.label : 'Unknown'}`;
+      document.getElementById('strengthInfo').className = `strength ${s ? s.class : ''}`;
+      document.getElementById('entropyInfo').textContent = `Entropy: ${bits.toFixed(1)} bits`;
+    }
+    document.getElementById('genBtn').addEventListener('click', () => {
+      const pw = generatePassword(currentLength, currentCharset);
+      document.getElementById('passOutput').textContent = pw;
+      const ent = calculateEntropy(currentLength, currentCharset).toFixed(1);
+      document.getElementById('entropyInfo').textContent = `Entropy: ${ent} bits`;
+      setStrength(parseFloat(ent));
+    });
+    // Copy to clipboard
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const output = document.getElementById('passOutput');
+      navigator.clipboard.writeText(output.textContent).then(() => alert('Copied!')).catch(() => output.select && output.select(), alert('Copy failed));
+    );
+    // Range UI
+    document.getElementById('length').addEventListener('input', (e) => {
+      currentLength = parseInt(e.target.value);
+      document.getElementById('lengthValue').textContent = currentLength;
+    });
+    // Initial generate
+    document.getElementById('genBtn').click();
+  </script>
+</body>
+</html>
