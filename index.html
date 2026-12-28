@@ -610,9 +610,9 @@ input[type=range]:focus-visible { outline:2px var(--sp-primary); outline-offset:
           list.classList.toggle('is-open', !open);
         });
       }
-      initTabs();
     }
 
+    /* ================= INIT ================= */
     function init() {
       buildSelector();
       $('genBtn').addEventListener('click', regenerate);
@@ -625,6 +625,7 @@ input[type=range]:focus-visible { outline:2px var(--sp-primary); outline-offset:
       for (var i = 0; i < opts.length; i++) {
         $(opts[i]).addEventListener('change', regenerate);
       }
+      initTabs();
       applyLang(detectLang());
     }
 
@@ -648,51 +649,5 @@ input[type=range]:focus-visible { outline:2px var(--sp-primary); outline-offset:
   })();
   </script>
 
-    <script>
-    // Tabs mobile hamburger
-    document.addEventListener('DOMContentLoaded', function() {
-      const tabsBox = document.getElementById('tabsBox');
-      if (!tabsBox) return;
-      const tabsHeader = tabsBox.querySelector('.tabs-header');
-      const tabsList = tabsBox.querySelector('.tabs-list');
-      const tabsToggle = tabsBox.querySelector('.tabs-toggle');
-      const tabsBtns = tabsBox.querySelectorAll('.tabs-btn');
-      const panels = tabsBox.querySelectorAll('.tabs-panel');
-
-      // Desktop: click tab to switch
-      tabsBtns.forEach(btn => {
-        btn.addEventListener('click', function() {
-          tabsBtns.forEach(b => {
-            b.setAttribute('aria-selected', 'false');
-            const panelId = b.getAttribute('aria-controls');
-            const panel = document.getElementById(panelId);
-            if (panel) panel.setAttribute('data-active', 'false');
-          });
-          this.setAttribute('aria-selected', 'true');
-          const panelId = this.getAttribute('aria-controls');
-          const panel = document.getElementById(panelId);
-          if (panel) panel.setAttribute('data-active', 'true');
-        });
-      });
-
-      // Mobile hamburger
-      if (tabsToggle && tabsList) {
-        tabsToggle.addEventListener('click', function() {
-          const isExpanded = tabsToggle.getAttribute('aria-expanded') === 'true';
-          tabsToggle.setAttribute('aria-expanded', !isExpanded);
-          if (tabsList) tabsList.classList.toggle('is-open', !isExpanded);
-        });
-      }
-
-      // Close hamburger when tab clicked
-      tabsBtns.forEach(btn => {
-        btn.addEventListener('click', function() {
-          if (tabsToggle) {
-            tabsToggle.setAttribute('aria-expanded', 'false');
-            if (tabsList) tabsList.classList.remove('is-open');
-          }
-        });
-      };
-    });
-    </script></body>
+    
 </html>
