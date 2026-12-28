@@ -3,86 +3,183 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Secure Password Generator</title>
-  <style>
-    :root { --bg:#0a0a0f; --card:#12121f; --fg:#e0e0e0; --accent:#00d4aa; --muted:#6b7280; --danger:#ff5f5f; }
-    *{box-sizing:border-box;margin:0;padding:0}.body{font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;padding:2rem}.card{max-width:600px;margin:0 auto;background:var(--card);padding:2rem;border-radius:8px}.btn{width:100%;padding:1rem;margin-top:1rem;background:var(--accent);border:none;border-radius:4px;color:var(--bg);font-weight:bold;cursor:pointer}.btn:focus{outline:2px solid #00a388}.output{margin-top:1rem;padding:1rem;background:#0f0f15;border-radius:4px;min-height:3rem;display:flex;align-items:center;justify-content:center;word-break:break-all}.copy{position:absolute;right:1rem;top:1rem;background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.8rem}.copy:focus{outline:2px solid var(--accent)}.strength{margin-top:0.5rem; font-size:0.85rem}.strength.good{color:var(--accent)}.strength.strong{color:#00d4aa}.entropy{color:var(--muted);font-size:0.75rem;margin-top:0.25rem}.range{margin-top:1rem}.range label{display:block;margin-bottom:0.5rem;color:var(--muted)}</style>
-  </head>
+  <title>Secure Password Generator — Client-Side Only | securepass.click</title>
+  <meta name="description" content="Generate strong random passwords in your browser. No server, no tracking, no data sent. Uses the Web Crypto API (crypto.getRandomValues) — cryptographically secure randomness, 100% client-side.">
+  <meta name="keywords" content="password generator, secure password generator, strong password, client-side password generator">
+  <link rel="canonical" href="https://securepass.click/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Secure Password Generator — Client-Side Only">
+  <meta property="og:description" content="Strong passwords generated locally with the Web Crypto API. Nothing leaves your browser.">
+  <meta property="og:url" content="https://securepass.click/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Secure Password Generator — Client-Side Only">
+  <meta name="twitter:description" content="Strong passwords generated locally with the Web Crypto API. Nothing leaves your browser.">
+  <meta name="theme-color" content="#0a0a0f">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Secure Password Generator",
+    "url": "https://securepass.click/",
+    "description": "Client-side password generator using the Web Crypto API. Generates cryptographically secure random passwords in the browser, with no server and no tracking.",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this password generator secure?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Passwords are generated locally in your browser using the Web Crypto API (crypto.getRandomValues), the same cryptographically secure source of randomness your browser uses for encryption. Nothing is sent to any server." }
+      },
+      {
+        "@type": "Question",
+        "name": "How is this different from other password generators?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Many generators use Math.random() (not cryptographically secure), send passwords over the network, or require an account. This one uses crypto.getRandomValues, runs 100% client-side, needs no signup and works offline once loaded." }
+      }
+    ]
+  }
+  </script>
+</head>
 <body>
-  <div class="card">
+  <main class="card">
     <h1>Secure Password Generator</h1>
-    <p style="color:var(--muted); margin-bottom:1rem">Client-side only. No data sent. Uses Web Crypto API.</p>
-    <button class="btn" id="genBtn">Generate Password</button>
-    <div class="output" id="passOutput">&click generate</div>
-    <input class="copy" id="copyBtn" value="Copy" onclick="navigator.clipboard.writeText(document.getElementById('passOutput').textContent); alert('Copied!')">
-    <div class="strength" id="strengthInfo">Strength: --</div>
-    <div class="entropy" id="entropyInfo">Entropy: -- bits</div>
-    <label class="range" for="length">Length: <span id="lengthValue">16</span></label>
-    <input type="range" id="length" min="8" max="64" value="16" oninput="document.getElementById('lengthValue').textContent=this.value">
-    <p style="color:var(--muted);font-size:0.8rem;margin-top:1rem">Entropy based on character set used. Generated locally. <a href="https://xkcd.com/936/" target="_blank" style="color:var(--muted)">xkcd #936</a></p>
-  </div>
+    <p class="sub">Strong random passwords, generated locally in your browser. Nothing leaves your device.</p>
+
+    <button class="btn" id="genBtn" type="button">Generate Password</button>
+
+    <div class="output" id="passOutput" aria-live="polite">Click "Generate Password"</div>
+    <button class="copy" id="copyBtn" type="button">Copy</button>
+
+    <div class="strength" id="strengthInfo">Strength: —</div>
+    <div class="entropy" id="entropyInfo">Entropy: — bits</div>
+
+    <div class="controls">
+      <div class="range">
+        <label for="length">Length: <span id="lengthValue">20</span></label>
+        <input type="range" id="length" min="8" max="64" value="20">
+      </div>
+    </div>
+
+    <h2>Why it's secure</h2>
+    <ul>
+      <li><strong>Cryptographically secure randomness.</strong> Uses <code>window.crypto.getRandomValues()</code> (the Web Crypto API) — not <code>Math.random()</code>.</li>
+      <li><strong>100% client-side.</strong> The generator runs entirely in your browser. No password, keystroke or usage data is ever sent to a server.</li>
+      <li><strong>No account, no cookies, no logs.</strong> There is nothing to sign up for and nothing stored.</li>
+      <li><strong>Works offline.</strong> Once the page has loaded you can generate passwords with your network disconnected.</li>
+      <li><strong>Open source.</strong> The full code is public on GitHub — you can read exactly what it does.</li>
+    </ul>
+
+    <h2>Why it's different</h2>
+    <ul>
+      <li><strong>No Math.random() pitfalls.</strong> Many online generators still use Math.random(), which is predictable.</li>
+      <li><strong>No network round-trips.</strong> Passwords never leave your browser.</li>
+      <li><strong>No signup, no ads blockers, no paywall.</strong> Free, instant, unlimited.</li>
+      <li><strong>Real entropy readout.</strong> Each password shows its entropy in bits and a strength rating.</li>
+      <li><strong>Honest about the trade-off.</strong> A random string is stronger but harder to remember — <a href="https://xkcd.com/936/" target="_blank" rel="noopener">xkcd #936</a>.</li>
+    </ul>
+
+    <h2>FAQ</h2>
+    <p><strong>Is this password generator secure?</strong><br>Yes — it uses the Web Crypto API (crypto.getRandomValues) and runs entirely client-side.</p>
+    <p style="margin-top:.75rem"><strong>Do you store the passwords generated?</strong><br>No. Nothing is transmitted or stored.</p>
+    <p style="margin-top:.75rem"><strong>How is this different from other password generators?</strong><br>No Math.random(), no server round-trip, no signs-up, no hard limits, and an honest entropy readout.</p>
+
+    <footer>
+      Free &amp; private password generator · <a href="https://github.com/gabrielcarrerasalbiol/securepass" rel="noopener">source code</a>
+    </footer>
+  </main>
+
   <script>
-    const charsets = {
+    // Cryptographically secure password generator — client-side only.
+    const CHARSETS = {
       lower: 'abcdefghijklmnopqrstuvwxyz',
       upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
       numbers: '0123456789',
       symbols: '!@#$%^&*()-_=+[]{}|;:,.<>?/~`'
     };
-    const charsetMap = {
-      'lowercase only': charsets.lower,
-      'uppercase and lowercase': charsets.lower + charsets.upper,
-      'with numbers': charsets.lower + charsets.numbers,
-      'with symbols': charsets.lower + charsets.numbers + charsets.symbols,
-      'full strength': charsets.lower + charsets.numbers + charsets.upper + charsets.symbols
-    };
-    const charsetLabels = Object.keys(charsetMap);
-    let currentLength = 16;
-    let currentCharset = charsetMap['full strength'];
-    function generatePassword(length, charset) {
-      let result = '';
+
+    const $ = (id) => document.getElementById(id);
+
+    function buildCharset() {
+      let s = '';
+      if ($('optLower').checked) s += CHARSETS.lower;
+      if ($('optUpper').checked) s += CHARSETS.upper;
+      if ($('optNumbers').checked) s += CHARSETS.numbers;
+      if ($('optSymbols').checked) s += CHARSETS.symbols;
+      return s || CHARSETS.lower;
+    }
+
+    function secureRandomInt(max) {
+      const limit = Math.floor(0x100000000 / max) * max;
+      const buf = new Uint32Array(1);
+      let x;
+      do {
+        crypto.getRandomValues(buf);
+        x = buf[0];
+      } while (x >= limit);
+      return x % max;
+    }
+
+    function generate(length, charset) {
+      let out = '';
       for (let i = 0; i < length; i++) {
-        const randomIndex = Math.floor(Math.random() * charset.length);
-        result += charset[randomIndex];
+        out += charset[secureRandomInt(charset.length)];
       }
-      return result;
+      return out;
     }
-    function calculateEntropy(length, charset) {
-      const poolSize = charset.length;
-      return Math.log2(Math.pow(poolSize, length));
+
+    function entropyBits(length, poolSize) {
+      return length * Math.log2(poolSize);
     }
-    function setStrength(bits) {
-      const strengthDiv = document.getElementById('strengthInfo');
-      const entropyDiv = document.getElementById('entropyInfo');
-      const strengthMap = [
-        { min: 0, max: 40, label: 'Weak', class: 'weak' },
-        { min: 41, max: 60, label: 'Fair', class: 'fair' },
-        { min: 61, max: 80, label: 'Good', class: 'good' },
-        { min: 81, max: 128, label: 'Strong', class: 'strong' }
-      ];
-      const s = strengthMap.find(s => bits >= s.min && bits <= s.max);
-      document.getElementById('strengthInfo').textContent = `Strength: ${s ? s.label : 'Unknown'}`;
-      document.getElementById('strengthInfo').className = `strength ${s ? s.class : ''}`;
-      document.getElementById('entropyInfo').textContent = `Entropy: ${bits.toFixed(1)} bits`;
+
+    function label(bits) {
+      if (bits < 40) return 'Weak';
+      if (bits < 60) return 'Fair';
+      if (bits < 80) return 'Good';
+      return 'Strong';
     }
-    document.getElementById('genBtn').addEventListener('click', () => {
-      const pw = generatePassword(currentLength, currentCharset);
-      document.getElementById('passOutput').textContent = pw;
-      const ent = calculateEntropy(currentLength, currentCharset).toFixed(1);
-      document.getElementById('entropyInfo').textContent = `Entropy: ${ent} bits`;
-      setStrength(parseFloat(ent));
+
+    function regenerate() {
+      const length = parseInt($('length').value, 10);
+      const charset = buildCharset();
+      const pw = generate(length, charset);
+      $('passOutput').textContent = pw;
+      const bits = entropyBits(length, charset.length);
+      $('strengthInfo').textContent = 'Strength: ' + label(bits);
+      $('strengthInfo').className = 'strength ' + (bits >= 60 ? 'good' : '');
+      $('entropyInfo').textContent = 'Entropy: ' + bits.toFixed(1) + ' bits';
+    }
+
+    document.getElementById('genBtn').addEventListener('click', regenerate);
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('passOutput').textContent);
+        $('copyBtn').textContent = 'Copied!';
+        setTimeout(() => $('copyBtn').textContent = 'Copy', 1500);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = $('passOutput').textContent;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        $('copyBtn').textContent = 'Copied!';
+        setTimeout(() => $('copyBtn').textContent = 'Copy', 1500);
+      }
     });
-    // Copy to clipboard
-    document.getElementById('copyBtn').addEventListener('click', () => {
-      const output = document.getElementById('passOutput');
-      navigator.clipboard.writeText(output.textContent).then(() => alert('Copied!')).catch(() => output.select && output.select(), alert('Copy failed));
-    );
-    // Range UI
-    document.getElementById('length').addEventListener('input', (e) => {
-      currentLength = parseInt(e.target.value);
-      document.getElementById('lengthValue').textContent = currentLength;
-    });
-    // Initial generate
-    document.getElementById('genBtn').click();
+
+    // Also tie a few other things
+    document.getElementById('length').addEventListener('input', () => $('lengthValue').textContent = this.value);
+    $('length').addEventListener('input', regenerate);
+    $('optLower','optUpper','optNumbers','optSymbols').forEach(id => $(id).addEventListener('change', regenerate));
+    regenerate();
   </script>
 </body>
 </html>
