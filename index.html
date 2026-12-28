@@ -76,7 +76,10 @@ body {
   -webkit-font-smoothing: antialiased;
   padding: 20px 16px 40px;
   color: var(--sp-text);
-  background: transparent;
+  /* Aurora boreal background from ad kit */
+  background: var(--sp-bg),
+    url('/aurora.jpg') center/cover no-repeat fixed;
+  background-blend-mode: overlay;
 }
 a { color: var(--sp-primary); text-underline-offset: 4px; }
 a:hover { color: var(--sp-primary-hover); }
@@ -175,20 +178,57 @@ input[type=range]:focus-visible { outline:2px var(--sp-primary); outline-offset:
 .list li a:hover { border-bottom-color:var(--sp-primary); }
 
 /* FAQ */
-.faq { background:rgba(0,11,20,.5); border:1px solid var(--sp-border); border-radius:12px; padding:.5rem; text-align:left; }
-.faq-tabs { display:flex; flex-wrap:wrap; gap:.35rem; margin-bottom:.5rem; }
-.faq-tab { flex:1 1 auto; padding:.45rem .6rem; font-size:.72rem; font-weight:600; color:var(--sp-muted); background:transparent; border:1px solid var(--sp-border); border-radius:8px; cursor:pointer; font-family:var(--sp-font); transition:all .15s; text-align:left; }
-.faq-tab:hover { color:var(--sp-text); border-color:var(--sp-primary-dim); }
-.faq-tab[aria-selected="true"] { color:var(--sp-primary); border-color:var(--sp-primary); background:rgba(0,214,176,.1); }
-.faq-tab:focus-visible { outline:2px var(--sp-primary); outline-offset:2px; }
-.faq-panel { display:none; font-size:.82rem; color:var(--sp-muted); padding:.5rem .4rem; }
-.faq-panel[data-active="true"] { display:block; }
+.faq { background:rgba(0,11,20,.5); border:1px solid var(--sp-border); border-radius:12px; padding:.4rem; }
+.faq details { margin:.3rem 0; }
+.faq summary { cursor:pointer; position:relative; padding:.5rem .6rem; font-weight:600; font-size:.8rem; color:var(--sp-text); background:var(--sp-surface); border-radius:8px; border:1px solid var(--sp-border); }
+.faq summary::after { content:"▼"; position:absolute; right:.5rem; font-size:.7rem; color:var(--sp-primary); }
+.faq details[open] summary { border-radius:8px 8px 0 0; background:var(--sp-primary); color:var(--sp-on-primary); }
+.faq summary:focus-visible { outline:2px var(--sp-primary); outline-offset:2px; }
+.faq p { padding:.3rem .4rem .2rem; color:var(--sp-muted); font-size:.75rem; margin:0; }
 
 /* Footer — Graphitek discreto */
 .site-footer { margin-top:1.2rem; text-align:center; color:var(--sp-muted); font-size:.7rem; }
 .site-footer a { color:var(--sp-muted); text-decoration:none; border-bottom:1px solid var(--sp-border); }
 .site-footer a:hover { color:var(--sp-primary); border-bottom-color:var(--sp-primary-dim); }
 .site-footer strong { color:var(--sp-muted); font-weight:600; font-size:.75rem; }
+
+
+/* ============ TABS + HAMBURGUESA ============ */
+.tabs { margin-top: 1rem; text-align: left; }
+.tabs-header { display: flex; align-items: flex-start; gap: .5rem; margin-bottom: .6rem; }
+.tabs-toggle {
+  display: none; align-items: center; justify-content: center;
+  width: 44px; height: 44px; flex: none;
+  background: var(--sp-surface); color: var(--sp-text);
+  border: 1px solid var(--sp-border); border-radius: 10px;
+  font-size: 1.15rem; line-height: 1; cursor: pointer;
+}
+.tabs-toggle:hover { border-color: var(--sp-primary-dim); color: var(--sp-primary); }
+.tabs-toggle:focus-visible { outline: 2px solid var(--sp-primary); outline-offset: 2px; }
+.tabs-list { display: flex; flex-wrap: wrap; gap: .4rem; flex: 1; min-width: 0; }
+.tabs-btn {
+  flex: 1 1 0; min-width: 0;
+  padding: .5rem .7rem; font-size: .76rem; font-weight: 650;
+  color: var(--sp-muted); background: var(--sp-surface);
+  border: 1px solid var(--sp-border); border-radius: 9px;
+  font-family: var(--sp-font); cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
+  white-space: normal; text-align: center; line-height: 1.25;
+}
+.tabs-btn:hover { color: var(--sp-text); border-color: var(--sp-primary-dim); }
+.tabs-btn[aria-selected="true"] { color: var(--sp-primary); border-color: var(--sp-primary); background: rgba(0,214,176,.1); }
+.tabs-btn:focus-visible { outline: 2px solid var(--sp-primary); outline-offset: 2px; }
+.tabs-panel { display: none; }
+.tabs-panel[data-active="true"] { display: block; }
+.tabs-panel .list { margin-top: .2rem; }
+
+@media (max-width: 700px) {
+  .tabs-toggle { display: inline-flex; }
+  .tabs-list { display: none; flex-direction: column; gap: .35rem; }
+  .tabs-list.is-open { display: flex; }
+  .tabs-btn { flex: none; width: 100%; text-align: left; }
+  .tabs-header { position: relative; }
+}
 
 /* Responsive */
 @media (max-width:1000px) { .shell { grid-template-columns:minmax(0,1fr); } .util { grid-column:1; } .ad-rail { display:none; } .ad-strip { min-height:56px; } }
@@ -283,57 +323,34 @@ input[type=range]:focus-visible { outline:2px var(--sp-primary); outline-offset:
                data-full-width-responsive="true"></ins>
         </div>
 
-        <h2 data-i18n="secureTitle">Why it's secure</h2>
-        <ul class="list" id="listSecure">
-          <li><strong data-i18n="s1 t"></strong> Uses <code>window.crypto.getRandomValues()</code> (the Web Crypto API) — not <code>Math.random()</code>.</li>
-          <li><strong data-i18n="s2 t"></strong> The generator runs entirely in your browser. No password, keystroke or usage data is ever sent to a server.</li>
-          <li><strong data-i18n="s3 t"></strong> There is nothing to sign up for and nothing stored.</li>
-          <li><strong data-i18n="s4 t"></strong> Once the page has loaded you can generate passwords with your network disconnected.</li>
-          <li><strong data-i18n="s5 t"></strong> The full code is public on GitHub — you can read exactly what it does.</li>
-        </ul>
-
-        <!-- AdSlot inline: entre secciones -->
-        <div class="ad-inline">
-          <ins class="adsbygoogle"
-               style="display:block"
-               data-ad-client="ca-pub-9331698202781198"
-               data-ad-slot="6422602686"
-               data-ad-format="auto"
-               data-full-width-responsive="true"></ins>
-        </div>
-
-        <h2 data-i18n="diffTitle">Why it's different</h2>
-        <ul class="list" id="listDiff">
-          <li><strong data-i18n="d1 t"></strong> Many online generators still use Math.random(), which is predictable.</li>
-          <li><strong data-i18n="d2 t"></strong> Passwords never leave your browser.</li>
-          <li><strong data-i18n="d3 t"></strong> Free, instant, unlimited.</li>
-          <li><strong data-i18n="d4 t"></strong> Each password shows its entropy in bits and a strength rating.</li>
-          <li><strong data-i18n="d5 t"></strong> A random string is stronger but harder to remember — <a href="https://xkcd.com/936/" target="_blank" rel="noopener">xkcd #936</a>.</li>
-        </ul>
-
-        <!-- AdSlot inline: antes de FAQ -->
-        <div class="ad-inline">
-          <ins class="adsbygoogle"
-               style="display:block"
-               data-ad-client="ca-pub-9331698202781198"
-               data-ad-slot="9178251825"
-               data-ad-format="auto"
-               data-full-width-responsive="true"></ins>
-        </div>
-
-        <h2 data-i18n="faqTitle">FAQ</h2>
-        <div class="faq" id="faqBox">
-          <div class="faq-tabs" role="tablist" aria-label="Preguntas frecuentes">
-            <button class="faq-tab" role="tab" aria-selected="true" aria-controls="faqPanel1" tabindex="0"><span data-i18n="f1q"></span></button>
-            <button class="faq-tab" role="tab" aria-selected="false" aria-controls="faqPanel2" tabindex="-1"><span data-i18n="f2q"></span></button>
-            <button class="faq-tab" role="tab" aria-selected="false" aria-controls="faqPanel3" tabindex="-1"><span data-i18n="f3q"></span></button>
+        <div class="tabs" id="tabsBox">
+          <div class="tabs-header">
+            <button class="tabs-toggle" type="button" aria-expanded="false" aria-controls="tabsList" aria-label="Menu de secciones"><span aria-hidden="true">&#9776;</span></button>
+            <div class="tabs-list" id="tabsList" role="tablist" aria-label="Secciones de informacion">
+              <button class="tabs-btn" type="button" role="tab" id="tabSecure" aria-selected="true" aria-controls="panelSecure" tabindex="0"><span data-i18n="secureTitle"></span></button>
+              <button class="tabs-btn" type="button" role="tab" id="tabDiff" aria-selected="false" aria-controls="panelDiff" tabindex="-1"><span data-i18n="diffTitle"></span></button>
+              <button class="tabs-btn" type="button" role="tab" id="tabFaq" aria-selected="false" aria-controls="panelFaq" tabindex="-1"><span data-i18n="faqTitle"></span></button>
+            </div>
           </div>
-          <div class="faq-panel" id="faqPanel1" role="tabpanel" data-active="true"><p data-i18n="f1a"></p></div>
-          <div class="faq-panel" id="faqPanel2" role="tabpanel" data-active="false"><p data-i18n="f2a"></p></div>
-          <div class="faq-panel" id="faqPanel3" role="tabpanel" data-active="false"><p data-i18n="f3a"></p></div>
+
+          <div class="tabs-panel" id="panelSecure" role="tabpanel" aria-labelledby="tabSecure" data-active="true">
+            <ul class="list" id="listSecure"></ul>
+          </div>
+
+          <div class="tabs-panel" id="panelDiff" role="tabpanel" aria-labelledby="tabDiff" data-active="false">
+            <ul class="list" id="listDiff"></ul>
+          </div>
+
+          <div class="tabs-panel" id="panelFaq" role="tabpanel" aria-labelledby="tabFaq" data-active="false">
+            <div class="faq" id="faqBox">
+              <details open><summary data-i18n="f1q"></summary><p data-i18n="f1a"></p></details>
+              <details><summary data-i18n="f2q"></summary><p data-i18n="f2a"></p></details>
+              <details><summary data-i18n="f3q"></summary><p data-i18n="f3a"></p></details>
+            </div>
+          </div>
         </div>
 
-        <!-- AdSlot inline: tras FAQ -->
+        <!-- AdSlot inline: tras pestañas -->
         <div class="ad-inline">
           <ins class="adsbygoogle"
                style="display:block"
@@ -552,6 +569,50 @@ input[type=range]:focus-visible { outline:2px var(--sp-primary); outline-offset:
       return 'en';
     }
 
+
+    /* ================= TABS ================= */
+    function initTabs() {
+      var box = $('tabsBox');
+      if (!box) return;
+      var list = $('tabsList');
+      var toggle = box.querySelector('.tabs-toggle');
+      var btns = box.querySelectorAll('.tabs-btn');
+      var panels = box.querySelectorAll('.tabs-panel');
+
+      function activate(btn) {
+        var i;
+        for (i = 0; i < btns.length; i++) {
+          var on = btns[i] === btn;
+          btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+          btns[i].tabIndex = on ? 0 : -1;
+        }
+        for (i = 0; i < panels.length; i++) {
+          panels[i].setAttribute('data-active',
+            panels[i].id === btn.getAttribute('aria-controls') ? 'true' : 'false');
+        }
+      }
+
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener('click', function () {
+          activate(this);
+          if (toggle && list) {
+            toggle.setAttribute('aria-expanded', 'false');
+            list.classList.remove('is-open');
+          }
+          try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+        });
+      }
+
+      if (toggle && list) {
+        toggle.addEventListener('click', function () {
+          var open = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+          list.classList.toggle('is-open', !open);
+        });
+      }
+      initTabs();
+    }
+
     function init() {
       buildSelector();
       $('genBtn').addEventListener('click', regenerate);
@@ -586,5 +647,52 @@ input[type=range]:focus-visible { outline:2px var(--sp-primary); outline-offset:
     })();
   })();
   </script>
-</body>
+
+    <script>
+    // Tabs mobile hamburger
+    document.addEventListener('DOMContentLoaded', function() {
+      const tabsBox = document.getElementById('tabsBox');
+      if (!tabsBox) return;
+      const tabsHeader = tabsBox.querySelector('.tabs-header');
+      const tabsList = tabsBox.querySelector('.tabs-list');
+      const tabsToggle = tabsBox.querySelector('.tabs-toggle');
+      const tabsBtns = tabsBox.querySelectorAll('.tabs-btn');
+      const panels = tabsBox.querySelectorAll('.tabs-panel');
+
+      // Desktop: click tab to switch
+      tabsBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          tabsBtns.forEach(b => {
+            b.setAttribute('aria-selected', 'false');
+            const panelId = b.getAttribute('aria-controls');
+            const panel = document.getElementById(panelId);
+            if (panel) panel.setAttribute('data-active', 'false');
+          });
+          this.setAttribute('aria-selected', 'true');
+          const panelId = this.getAttribute('aria-controls');
+          const panel = document.getElementById(panelId);
+          if (panel) panel.setAttribute('data-active', 'true');
+        });
+      });
+
+      // Mobile hamburger
+      if (tabsToggle && tabsList) {
+        tabsToggle.addEventListener('click', function() {
+          const isExpanded = tabsToggle.getAttribute('aria-expanded') === 'true';
+          tabsToggle.setAttribute('aria-expanded', !isExpanded);
+          if (tabsList) tabsList.classList.toggle('is-open', !isExpanded);
+        });
+      }
+
+      // Close hamburger when tab clicked
+      tabsBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          if (tabsToggle) {
+            tabsToggle.setAttribute('aria-expanded', 'false');
+            if (tabsList) tabsList.classList.remove('is-open');
+          }
+        });
+      };
+    });
+    </script></body>
 </html>
