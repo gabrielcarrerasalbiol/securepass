@@ -18,7 +18,7 @@
   <meta name="google-site-verification" content="QGHSlxKnnTHLRQrOec4WPF9X-6r3-fyfbY8SxLsep6A" />
 
 <style>
-/* SecurePass — improved UI with brand kit from SecurePass-kit */
+/* SecurePass — minimal aurora background from ad kit */
 :root {
   color-scheme: dark;
   --sp-bg: #060B14;
@@ -40,31 +40,23 @@
   --sp-shadow: 0 14px 80px #0008;
 }
 
-/* Aurora borealis background */
-html {
-  background: transparent;
-  background:
-    radial-gradient(1100px 600px at 50% -10%, rgba(0,214,176,.12), transparent 50%),
-    radial-gradient(800px 450px at 100% 50%, rgba(46,230,184,.10), transparent 55%),
-    radial-gradient(700px 500px at 0% 55%, rgba(0,150,120,.11), transparent 60%),
-    var(--sp-bg);
-}
-body::before {
-  content:"";
-  position:fixed; inset:-20%; z-index:-1;
-  background: radial-gradient(ellipse 100% 60% at 60% 40%, rgba(0,214,176,.24), transparent),
-              radial-gradient(ellipse 90% 50% at 28% 65%, rgba(46,230,184,.18), transparent),
-              radial-gradient(ellipse 70% 40% at 85% 20%, rgba(0,150,120,.14), transparent);
-  filter: blur(40px);
-  animation: aurora 28s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-@media (prefers-reduced-motion:reduce) { body::before { animation:none; } }
+/* Aurora background image only — no CSS gradients */
+html { background: transparent; }
 
-@keyframes aurora {
-  0% { transform: translate(0,0); }
-  100% { transform: translate(20px, 15px); }
+body {
+  font-family: var(--sp-font);
+  min-height: 100vh;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  padding: 20px 16px 40px;
+  color: var(--sp-text);
+  background: url('/aurora.jpg') center/cover no-repeat fixed,
+    var(--sp-bg);
+  background-blend-mode: overlay;
 }
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce) { body::before { animation:none; } }
 
 /* Layout & typography */
 * { box-sizing: border-box; }
@@ -76,10 +68,6 @@ body {
   -webkit-font-smoothing: antialiased;
   padding: 20px 16px 40px;
   color: var(--sp-text);
-  /* Aurora boreal background from ad kit */
-  background: var(--sp-bg),
-    url('/aurora.jpg') center/cover no-repeat fixed;
-  background-blend-mode: overlay;
 }
 a { color: var(--sp-primary); text-underline-offset: 4px; }
 a:hover { color: var(--sp-primary-hover); }
@@ -179,11 +167,12 @@ input[type=range]:focus-visible { outline:2px var(--sp-primary); outline-offset:
 
 /* FAQ */
 .faq { background:rgba(0,11,20,.5); border:1px solid var(--sp-border); border-radius:12px; padding:.4rem; }
-.faq details { margin:.3rem 0; }
+.faq details { border-bottom:1px solid var(--sp-border); }
+.faq details:last-child { border-bottom:none; }
 .faq summary { cursor:pointer; position:relative; padding:.5rem .6rem; font-weight:600; font-size:.8rem; color:var(--sp-text); background:var(--sp-surface); border-radius:8px; border:1px solid var(--sp-border); }
 .faq summary::after { content:"▼"; position:absolute; right:.5rem; font-size:.7rem; color:var(--sp-primary); }
 .faq details[open] summary { border-radius:8px 8px 0 0; background:var(--sp-primary); color:var(--sp-on-primary); }
-.faq summary:focus-visible { outline:2px var(--sp-primary); outline-offset:2px; }
+.faq summary:focus-visible { outline:2px var(--sp-primary); outline-offset:2px; border-radius:4px; }
 .faq p { padding:.3rem .4rem .2rem; color:var(--sp-muted); font-size:.75rem; margin:0; }
 
 /* Footer — Graphitek discreto */
@@ -192,51 +181,12 @@ input[type=range]:focus-visible { outline:2px var(--sp-primary); outline-offset:
 .site-footer a:hover { color:var(--sp-primary); border-bottom-color:var(--sp-primary-dim); }
 .site-footer strong { color:var(--sp-muted); font-weight:600; font-size:.75rem; }
 
-
-/* ============ TABS + HAMBURGUESA ============ */
-.tabs { margin-top: 1rem; text-align: left; }
-.tabs-header { display: flex; align-items: flex-start; gap: .5rem; margin-bottom: .6rem; }
-.tabs-toggle {
-  display: none; align-items: center; justify-content: center;
-  width: 44px; height: 44px; flex: none;
-  background: var(--sp-surface); color: var(--sp-text);
-  border: 1px solid var(--sp-border); border-radius: 10px;
-  font-size: 1.15rem; line-height: 1; cursor: pointer;
-}
-.tabs-toggle:hover { border-color: var(--sp-primary-dim); color: var(--sp-primary); }
-.tabs-toggle:focus-visible { outline: 2px solid var(--sp-primary); outline-offset: 2px; }
-.tabs-list { display: flex; flex-wrap: wrap; gap: .4rem; flex: 1; min-width: 0; }
-.tabs-btn {
-  flex: 1 1 0; min-width: 0;
-  padding: .5rem .7rem; font-size: .76rem; font-weight: 650;
-  color: var(--sp-muted); background: var(--sp-surface);
-  border: 1px solid var(--sp-border); border-radius: 9px;
-  font-family: var(--sp-font); cursor: pointer;
-  transition: color .15s, border-color .15s, background .15s;
-  white-space: normal; text-align: center; line-height: 1.25;
-}
-.tabs-btn:hover { color: var(--sp-text); border-color: var(--sp-primary-dim); }
-.tabs-btn[aria-selected="true"] { color: var(--sp-primary); border-color: var(--sp-primary); background: rgba(0,214,176,.1); }
-.tabs-btn:focus-visible { outline: 2px solid var(--sp-primary); outline-offset: 2px; }
-.tabs-panel { display: none; }
-.tabs-panel[data-active="true"] { display: block; }
-.tabs-panel .list { margin-top: .2rem; }
-
-@media (max-width: 700px) {
-  .tabs-toggle { display: inline-flex; }
-  .tabs-list { display: none; flex-direction: column; gap: .35rem; }
-  .tabs-list.is-open { display: flex; }
-  .tabs-btn { flex: none; width: 100%; text-align: left; }
-  .tabs-header { position: relative; }
-}
-
 /* Responsive */
 @media (max-width:1000px) { .shell { grid-template-columns:minmax(0,1fr); } .util { grid-column:1; } .ad-rail { display:none; } .ad-strip { min-height:56px; } }
 @media (max-width:560px) { body { padding:16px 12px 32px; } .card { padding:1.2rem 1rem; border-radius:20px; } .shell { padding:0 .4rem; } .lang-bar { padding:0 .3rem; } .output { padding:.7rem .9rem 2.4rem; font-size:.9rem; min-height:0; } .output .copy { top:auto; bottom:.5rem; right:auto; left:1rem; transform:none; } .btn { padding:.7rem .8rem; } }
 
-/* Reduced motion */
-@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
-</style>
+/* No extra JS initTabs block needed — keep existing init structure */
+</style>>
 
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9331698202781198" crossorigin="anonymous"></script>
   <!-- Google Tag Manager -->
